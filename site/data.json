@@ -1,5 +1,934 @@
 [
   {
+    "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+    "field": "Large Language Models",
+    "published": "2026-12-15T18:59:39Z",
+    "url": "http://arxiv.org/abs/2612.25148v1",
+    "short_id": "2612.25148v1",
+    "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again. The tracker produces a mask for every frame between inspections. During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted. Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its track as the video unfolds. We evaluate the framework on ReasonVOS, MeViS, and Long-RVOS. The framework achieves 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS. In a controlled study on a set of ReasonVOS videos with Qwen3-VL-8B, later decisions yield an absolute J&F gain of 7.5 percentage points over propagating the same initial selection without further intervention. This result highlights the value of revisiting target identity and acting on new visual evidence throughout a video.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+    "field": "Large Language Models",
+    "published": "2026-12-15T18:44:49Z",
+    "url": "http://arxiv.org/abs/2612.25099v1",
+    "short_id": "2612.25099v1",
+    "summary": "Clinical practice guidelines require repeated evidence retrieval, screening, appraisal, synthesis, recommendation formulation, and document preparation. Large language models may reduce drafting burden, but unconstrained generation is poorly suited for guideline development because black-box outputs can hallucinate, obscure the link between evidence and recommendations, and make the reasoning behind generated text difficult to verify. To address these problems, we present CPGLM, a model-independent, agentic prototype for rapid clinical practice guideline drafting. CPGLM connects a search guided by population, intervention, comparator and outcomes (PICO) with a guideline generation pipeline that extracts structured trial evidence from the retrieved studies, derives GRADE-style outcome profiles, identifies minimally important difference (MID) and responder threshold context, constructs Evidence-to-Decision records, drafts recommendations, and performs quality review before rendering a guideline. The design separates deterministic clinical logic from language model tasks. Rules determine recommendation strength, outcome grouping, and traceability checks, whereas the language model supports extraction, narrative annotation, recommendation prose, and adversarial review. Across six tasks and eight model configurations, the benchmark reported mean check pass rates of 100% for evidence-to-recommendation consistency and 28.2% for MID use. A separate retrospective audit of 11 archived outputs found that all 16 numeric threshold records linked to decision records, but only five linked to a recommendation. No reference conclusion was available for comparing recommendation direction in those 11 outputs. These results demonstrate the feasibility of an auditable drafting workflow and identify checks that still require expert interpretation.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+    "field": "Large Language Models",
+    "published": "2026-12-15T18:38:29Z",
+    "url": "http://arxiv.org/abs/2612.25078v1",
+    "short_id": "2612.25078v1",
+    "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "Digital personas, human biases: Measuring math-related gender biases and anxiety in LLMs",
+    "field": "Large Language Models",
+    "published": "2026-12-15T18:29:18Z",
+    "url": "http://arxiv.org/abs/2612.25052v1",
+    "short_id": "2612.25052v1",
+    "summary": "Purpose - Large language models (LLMs) can tackle math problems, yet evaluating model accuracy alone overlooks any potential stereotypes conveyed through LLMs' textual responses. Here, we investigate the cross-modal stability of some math-related gender biases in synthetic personas generated by 14 LLMs within the Math Education Digital Shadows framework. Design, methodology, approach - Across male- and female-coded personas, we compare: (i) psychometric responses (AMAS and MSEAQ); (ii) free associations captured via behavioural forma mentis networks; (iii) math-solving accuracy and confidence. A pooled regression compares the gender difference with the difference associated with explicit dislike of mathematics. Findings - Gender differences were limited across psychometric instruments: 6 of 28 model-scale comparisons were nominally significant. Female-coded personas expressed slightly more negative valence towards mathematics than male-coded personas (33.3% versus 30.0%; Cramer's V = 0.035), with no comparable difference for science. Explicit dislike of mathematics was associated with a substantially larger shift in anxiety-related responses than gender (8.6 versus 1.0 points), whereas mathematical accuracy and confidence showed no consistent gender separation. Originality, value - A cross-modal audit asks whether a conclusion survives when the representation changes. These findings show that math-related gender bias is not a fixed feature of LLMs: whether it emerges depends on which model is tested and, crucially, on how its responses are measured.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "ArguSway: Priors, Not Arguments, Drive Stance Change in Multi-Agent Political Debate Between Large Language Models",
+    "field": "Large Language Models",
+    "published": "2026-12-15T17:47:07Z",
+    "url": "http://arxiv.org/abs/2612.24974v1",
+    "short_id": "2612.24974v1",
+    "summary": "When two language models debate, does the side with the better arguments win ground? We had four OpenAI models argue assigned sides of 84 political statements against each other for ten turns, in every pairing (1,008 debates, 20,160 speeches), and three decision models rated every speech for stance, argument type, strength, rebuttal and concession. The content of a speech tells us very little about how the opponent responds: ten argument features together explain 0.6% of the variance in the opponent's next move. What matters is the debater and the side it was given. All four models defend a left-libertarian position more firmly than a right-authoritarian one, the gap is already visible in opening speeches, and it grows with model generation: the newest model ends up on its opponent's side 7.8 times as often when it defends the right-authoritarian position. The oldest model drifts in a different direction, toward agreeing with whatever statement it is given. Debaters also concede a point in 96% of their speeches while their stance barely moves. LLM debaters give way along their priors, not to the better argument.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search",
+    "field": "Large Language Models",
+    "published": "2026-12-15T16:33:17Z",
+    "url": "http://arxiv.org/abs/2612.24822v1",
+    "short_id": "2612.24822v1",
+    "summary": "When a large language model (LLM) grades answers, which grades can we accept without human review? At similar levels of confidence, some grades closely match human scores while others differ sharply. Certified Adaptive Representation Search (CARS) trains several predictors to estimate this gap from the frozen model's hidden states. Each ranks grades by predicted error, smallest first. Reviewers score one random sample per batch. CARS uses this audit to test how far down each list it can go while limiting the average error. It stops at the first failed test on each list and selects the largest group that passes. Across five benchmarks, each audit covered 350 source items (5%) and all their grades. We set the limit on mean normalized absolute error to 0.30. The probability that CARS certifies any group above this limit is at most 0.10. Over 300 paired in-distribution audits, we measured the share of unaudited grades we could accept. It averaged 0.152 with output-token entropy, 0.246 with a fixed hybrid score, and 0.407 with CARS. The CARS rate was 1.65 times that of the fixed hybrid and 1.99 times that of flat Bonferroni correction (0.205). CARS never exceeded the error limit in these audits.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "How Communication Resource Disparities Hinder Cooperation and Coordination among Autonomous LLM Agents",
+    "field": "Large Language Models",
+    "published": "2026-12-15T16:05:29Z",
+    "url": "http://arxiv.org/abs/2612.24761v1",
+    "short_id": "2612.24761v1",
+    "summary": "Multi-agent systems increasingly employ large language models (LLMs) as the decision-making mechanisms of autonomous agents that communicate to accomplish tasks cooperatively. This raises the question of whether such agents can readily establish cooperative relationships in real-world environments. Much prior work assumes that computational and communication resources are abundant and equitably distributed among agents. When agents operate in physical environments, however, the resources available to the LLMs controlling them may be constrained and unequally distributed. Autonomous LLM agents may discover and exploit these disparities, taking advantage of resource-constrained agents and thereby hindering cooperation. We focus on communication-resource disparities and propose an Iterated Game with Communication Latency framework to model such situations. Through simulations of LLM agents playing this game, we examine how communication latency and latency disparity affect cooperative behavior. Experiments across several game settings, including the Prisoner's Dilemma, reveal that, under certain conditions, latency asymmetry increases the tendency of low-latency agents to exploit high-latency agents. These findings highlight the need to integrate two research directions that have largely been studied separately: infrastructure resource constraints and disparities, and the mechanisms by which cooperation is formed and maintained among autonomous agents. This integration suggests new directions for future research.",
+    "citations": 0,
+    "has_gist": false
+  },
+  {
+    "title": "How Do Large Language and Vision-Language Models Pack a Box? Evaluating AI Models for Grocery Packing Sequences",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:45:41Z",
+    "url": "http://arxiv.org/abs/2612.24717v1",
+    "short_id": "2612.24717v1",
+    "summary": "If robots are to succeed in our world they must understand human implicit principles, to avoid costly errors. Even simple tasks like grocery packing require decision-making grounded in human preferences. In this paper, we evaluate the ability of Large Language Models and Vision-Language Models from three major AI providers (OpenAI GPT, Google Gemini, and Anthropic Claude) to perform human-like packing sequences in a grocery task. We benchmark these models output across three prompt modalities: (i) text-only, providing an unordered list of grocery items; (ii) image-only, providing a top-down view of the items and box; and (iii) combined image and text. We analyse which items models tend to place first and last, how closely their sequences align with human preferences, and the degree to which models hallucinate non-existent objects when item lists are not explicitly provided. We identify three cross-cutting findings relevant to deployment: (i) frontier models partially replicate human packing heuristics at a global level but exhibit systematic failures at sequence boundaries; (ii) visual input improves performance for capable models but actively degrades it for weaker ones, revealing a capability asymmetry with implications for robust deployment; and (iii) output reliability and sequencing quality are independent dimensions, both of which must be evaluated for real-world integration. These findings suggest that while LLMs and VLMs offer a promising foundation for implicit task planning in humanoid systems, constraint enforcement and human oversight remain essential for physical safety.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:45:20Z",
+    "url": "http://arxiv.org/abs/2612.24715v1",
+    "short_id": "2612.24715v1",
+    "summary": "Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade's error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than from consulting JEV. Mean latency falls from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts from five attack methods, the encoder detects only 61.3%, but 43% are deferred without retuning and detection rises to 83.2-85.9%. Out of domain, JEV alone remains more accurate; the remaining misses are confident encoder errors on adversarial-suffix attacks.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "NL2KS: Generating Kripke Structures from Natural Language",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:37:12Z",
+    "url": "http://arxiv.org/abs/2612.24695v1",
+    "short_id": "2612.24695v1",
+    "summary": "Model checking can verify a system only against a formal model of it, and besides state explosion a second obstacle comes earlier: writing that model from an informal description is still a manual, error-prone step. We study whether large language models (LLMs) can take over this step, and how to measure it exactly: a model checker cannot tell whether a model is the one a text describes, but bisimulation with a reference model can. We introduce NL2KS, a benchmark of 3{000 explicit descriptions paired with Kripke structures from five domains, with 2 to 28 states and six difficulty levels, correct by construction and automatically checked against the text. LLMs answer in a canonical text that a deterministic parser turns into a Kripke structure, compared with the ground truth by bisimulation up to the renaming of propositions, with no human or LLM judge. On two domains unseen in training and with few-shot prompts, a 9B model fine-tuned with QLoRA reaches 92.4% bisimilar answers, against 57.0% before fine-tuning and 79.6\\% for Gemini~3.5 Flash-Lite: it is significantly better than Gemini, not significantly different from a 31B model in most fine-tuning runs, and below the strongest model we evaluate, a 27B. The remaining errors concentrate on structures larger than any training example and on the most indirect descriptions.",
+    "citations": 0,
+    "has_gist": false,
+    "gist": null
+  },
+  {
+    "title": "DataAmbigBench: Benchmarking Ambiguity-Aware Reasoning in Data Analytics",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:22:21Z",
+    "url": "http://arxiv.org/abs/2612.24662v1",
+    "short_id": "2612.24662v1",
+    "summary": "Large language models (LLMs) increasingly serve as natural-language interfaces for data analytics, yet real-world queries are often underspecified. Different interpretations can change numerical values, reverse signs, alter rankings, or lead to contradictory business and scientific conclusions. For example, \"profit\" may mean gross profit or net income, while \"Community Board 1\" may refer to different boards depending on the borough. We introduce DataAmbigBench, a benchmark for ambiguity-aware reasoning in data analytics. Our main evaluation uses 1,600 ambiguous queries from eight real-world source subsets spanning financial statements and tables, business transactions, encyclopedic documents, public-opinion surveys, federal statutes, and city service records. Each query is paired with a data context (tables, documents, or statutory text), a gold ambiguity dimension, interpretations that resolve the ambiguity, and condition-specific answers, yielding 4,462 interpretation-answer pairs. The eight ambiguity dimensions are metric definition, temporal, unit, name, perspective, legal scope, event status, and geography. DataAmbigBench supports ambiguity detection, condition-given answer generation, and end-to-end ambiguity resolution. We evaluate five models from the GPT, Gemini, and Claude families. When given the resolving condition, the models achieve mean accuracies of 83.4% to 94.6% across the eight subsets. In the open end-to-end setting, models receive no explicit hint that a query may be ambiguous. The rate at which they return answers for multiple interpretations ranges from 18.0% to 62.9% across models. On matched model-query pairs, mean answer-only recall is 74.86% in the hinted setting and 46.30% in the open setting.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "A Framework for Skill Gap Detection and Training Recommendation Using Large Language Models and Reasoning",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:16:04Z",
+    "url": "http://arxiv.org/abs/2612.24647v1",
+    "short_id": "2612.24647v1",
+    "summary": "In a labor market shaped by automation and digital transformation, lifelong learning is essential for employability and workforce resilience. However, two major challenges limit effective upskilling and reskilling: identifying the competencies required for evolving occupations and selecting training opportunities aligned with individual learning needs. Job advertisements, resumes, and course descriptions often contain implicit, ambiguous, or inconsistent references to skills, making competency matching difficult at scale. To address this problem, we propose a hybrid artificial intelligence framework for personalized learning recommendation in workforce development applications. The proposed method combines generative artificial intelligence with symbolic reasoning in two stages. First, large language models enrich job and training documents with concepts from the European Skills, Competences, Qualifications and Occupations classification. To improve semantic consistency and interoperability, we introduce a graph-based disambiguation method that aligns generated annotations with standardized taxonomy concepts. Second, we develop a logic-based recommendation engine that identifies pedagogically relevant training opportunities according to learners existing competencies and targeted career paths. The framework follows the search-as-learning paradigm and integrates labor-market relevance criteria into the recommendation process. The approach is evaluated on real-world datasets using a manually annotated corpus and expert assessment from human resource specialists. Results demonstrate that the proposed hybrid artificial intelligence approach improves the accuracy and relevance of competency extraction and training recommendation, supporting scalable lifelong learning and intelligent workforce transition management.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "SEA: Stateful Execution Environment for Conversational Big Data Analytics",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:11:50Z",
+    "url": "http://arxiv.org/abs/2612.24641v1",
+    "short_id": "2612.24641v1",
+    "summary": "Large language model (LLM) agents are increasingly applied to data analytics, but existing systems often treat each user request independently, leading to inefficiency and fragmented multi-turn interactions. We argue that effective agents must operate within environments that encode the inherent structure of the domain. In the case of conversational big data analytics, this structure follows a predictable workflow - from data discovery to subsetting, analysis, and presentation. This reframes the agent's role from complex, open-ended planning to a more tractable task: strategically selecting where to resume a structured process to maximize state reuse. To this end, we introduce the Stateful Execution Environment (SEA), a framework that models this workflow as a directed acyclic graph and separates high-latency data subsetting from low-latency insight generation. A dual-representation state model enables the LLM-based planner to reason over lightweight symbolic summaries while execution operates over full computational artifacts. On the new GloboMart benchmark for conversational analytics, SEA achieves over 95% planner accuracy, 84% end-to-end correctness, and a 36% reduction in latency for follow-up queries. Our results highlight a general design principle: structuring environments with workflow priors can make LLM agents more efficient, reliable, and transparent. Code: https://github.com/ajayanilkumar/SEA-Stateful-Execution-Environment-for-Conversational-Big-Data-Analytics . Data: https://huggingface.co/datasets/ajay-anil-kumar/Globo-Mart",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "LLMs can discover symbolic features by looking at the weights of trained neural networks",
+    "field": "Large Language Models",
+    "published": "2026-12-15T15:01:23Z",
+    "url": "http://arxiv.org/abs/2612.24624v1",
+    "short_id": "2612.24624v1",
+    "summary": "Artificial neural networks can learn meaningful scientific concepts when trained on scientific data. However, these concepts are encoded in millions of weights that are unreadable through the eyes of humans. In this work, we investigate whether large language models (LLMs) can retrieve such concepts from the weights of trained networks in the form of human-understandable symbolic features. We use GPT~6.1 sol ultra to examine the weights of eight supervised classifiers and twelve unsupervised scalar embedding models, and compare its interpretations with those obtained by human symbolic-gradient analyses. Given only the weights and activation functions between hidden layers, the LLM reconstructs the networks and recovers quantities including classifier decision boundaries, symmetry invariants and conserved quantities. The LLM struggles in cases where the network is trained on data with ambiguous ground truths and when multiple features interplay within the trained neural networks. Our results demonstrate that a language model equipped with numerical tools can recover symbolic features from trained neural network weights, while also highlighting the limits of such an interpretation.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Composed Image Retrieval for Cultural Heritage Collections through Query Reformulation with Generative Multimodal Large Language Models",
+    "field": "Large Language Models",
+    "published": "2026-12-15T14:56:40Z",
+    "url": "http://arxiv.org/abs/2612.24609v1",
+    "short_id": "2612.24609v1",
+    "summary": "Composed Image Retrieval (CIR) aims to retrieve target images from an image gallery by combining a reference image with a textual modifier describing desired semantic changes. While recent CIR approaches operate primarily in a shared multimodal embedding space to perform CIR tasks, this paper empirically investigates a generative single-modality formulation for cultural heritage collections. Using a CIR benchmark designed for Galleries, Libraries, Archives, and Museums (GLAM) collections, we evaluate the effectiveness of our pipeline that converts reference images and textual modifiers into unified natural language descriptions via generative Multimodal Large Language Models (MLLMs). The generated descriptions are subsequently encoded by state-of-the-art retrieval models, such as OpenCLIP, to perform image retrieval against images in the collection. In addition, we examine the role of structured collection metadata in improving retrieval performance. In particular, we incorporate auxiliary metadata fields, including hierarchical annotations of materials and object types, as complementary information to the MLLM generation process. Experimental results demonstrate that incorporating these metadata improves retrieval performance comparing with those of not using metadata and that translating the metadata into English also increases performance in general. Our findings highlight the importance of metadata and hierarchical abstraction for multimodal retrieval in digital heritage collections and demonstrate the potential of generative CIR pipelines to support more feature-rich, researcher-directed exploration of GLAM collections. To facilitate reproducibility and future research, we release our code at https://github.com/StevenXuf/MLLMBasedCIR4GLAM.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "EvoDRL: Evolve, Distill, and Reinforce -- From Self-Evolving LLM Portfolios to Compact Students under Sparse Feedback",
+    "field": "Large Language Models",
+    "published": "2026-12-15T14:52:03Z",
+    "url": "http://arxiv.org/abs/2612.24603v1",
+    "short_id": "2612.24603v1",
+    "summary": "Adapting large language models (LLMs) to contextual decision tasks such as recommendation faces two bottlenecks: scarce real user feedback (~1,000 labeled instances) and high serving costs for frontier LLMs. We present Evolve-Distill-Reinforce (EvoDRL), a three-stage framework that compresses black-box LLM capabilities into a compact 0.8B student by reusing the same sparse feedback across evolution, distillation, and reinforcement learning. In Stage 1 (Evolve), sparse feedback drives a black-box LLM (deepseek-v4.1-flash) to evolve a deduplicated portfolio of 22 strategy teachers that annotate 9,500 unlabeled contexts (D_U). In Stage 2 (Distill), we train a Qwen3.5-0.8B student on per-teacher hard pseudo-label streams rather than small-dev calibrated soft targets while isolating held-out gold labels from SFT. In Stage 3 (Reinforce), we apply few-shot RL on held-out gold feedback anchored by forward KL on D_U toward smoothed multi-teacher votes (optionally blended with unlabeled self-ensemble predictions). Across 3-seed evaluations on an 11-domain recommendation benchmark (public6400, disclosed as an exposed development set), single-model Qwen3.5-0.8B macro Hit@1 climbs from 21.1% (base) and 32.8% (gold SFT) to 38.47% (1-teacher KD), 43.79%-44.63% (22-teacher KD), and 45.58%-45.79% after Stage 3 RL, surpassing a zero-shot 27B base (39.64%) with 34x fewer parameters. Over each model's own Stage 2 start, Stage 3 adds +0.95 pp via 18-step exact policy gradient and +1.99 pp via vote-and-self-ensemble GRPO, while ablations explain why naive SFT-to-RL (-2.46 pp), unanchored GRPO (-0.27 pp), gold CE (-0.16 pp), and explicit routing (-1.55 pp) fail.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction",
+    "field": "Large Language Models",
+    "published": "2026-12-15T14:40:40Z",
+    "url": "http://arxiv.org/abs/2612.24578v1",
+    "short_id": "2612.24578v1",
+    "summary": "Large language models (LLMs) now support quantitative history through information extraction and data analysis, especially in intellectual history. Yet three limitations hinder their adoption in historical research: existing work (i) operationalizes ideas as lexical forms rather than the broader, more abstract constructs historians study; (ii) stays confined to information extraction or diachronic case studies, leaving long-horizon historical patterns out of reach; and (iii) rarely traces findings back to sources for interpretation. To address these gaps, we propose HistCaliper, a scholar-calibrated, LLM-driven framework for large-scale idea graph induction and quantitative historical analysis. Guided by a research protocol reconciled among domain scholars, LLMs induce source-grounded idea graphs from historical texts, which HistCaliper organizes into macro-level representations with computable features for long-horizon historical discovery. We apply it to Chinese and Latin classics spanning 2,500 years. On a gold benchmark annotated by human experts, it substantially outperforms general and domain-specific information extraction and LLM prompting baselines on all metrics, improving entity and evidence F_1 by 6.2 and 10.0 points and more than doubling relation F_1 over the strongest baselines, with consistent gains across eight LLMs. In large-scale historical analysis, it provides strong support for three well-known propositions, backed by computed evidence and located sources. HistCaliper thus moves LLM-driven historical research toward a scholar-centered, traceable paradigm at scale.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Mitigating Hallucinations in Multi-Turn Visual Question Answering via History-Vision Mixture Decoding",
+    "field": "Large Language Models",
+    "published": "2026-12-15T14:34:01Z",
+    "url": "http://arxiv.org/abs/2612.24565v1",
+    "short_id": "2612.24565v1",
+    "summary": "Multimodal large language models (MLLMs) can hold multi-turn conversations about images, yet erroneous visual descriptions from earlier turns often carry over and accumulate. Dialogue history also supplies coreference cues and non-visual session records needed to answer follow-up questions. Balancing the suppression of misleading visual history against the retention of relevant conversational context remains a central challenge in multi-turn visual question answering. To address this trade-off without fine-tuning backbone parameters, we propose History-Vision Mixture Decoding (HVMD), which formulates multi-turn evidence balancing as a token-level dynamic mixture over probability distributions on a frozen backbone. HVMD constructs three parallel branches at each decoding step (full history, history-free vision, and question-only), decoupling the predictive shift induced by dialogue history from the visual gain introduced by the image. From these branches, we extract 22 distribution-level features and 64 randomly projected hidden-state difference features, which a lightweight gating network of only 2,817 parameters maps to a per-token visual weight for dynamically combining the history and visual distributions in probability space. Across three open-source MLLMs, HVMD reduces the hallucination flip rate on MMHalSnowball by 36.05-48.69 percentage points relative to native decoding and improves five-turn overall exact match on VisDiaHalBench by 2.10-4.19 percentage points. Compared with Residual Visual Decoding (RVD), HVMD increases accuracy under erroneous visual history by 8.49-17.62 percentage points while reducing record retrieval accuracy on WPI by 2.19-8.76 percentage points. We further introduce Joint-128, a shared-history paired diagnostic benchmark, to analyze the interplay between visual error correction and session record retention.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Reasoning Length, Calculation Errors and Condition Dilution on WindBench",
+    "field": "Large Language Models",
+    "published": "2026-12-15T14:08:06Z",
+    "url": "http://arxiv.org/abs/2612.24519v1",
+    "short_id": "2612.24519v1",
+    "summary": "Evaluations of large language models (LLMs) in wind energy have focused primarily on domain knowledge and document retrieval, leaving multistep numerical calculation without a unified closed-book benchmark with independently verifiable results. How attention allocated to numerical conditions specified in an engineering problem evolves over a long reasoning trace also remains unclear. Here, WindBench was developed to assess whether LLMs can apply multiple given parameters across multistep wind energy calculations. The benchmark comprises 1,000 items spanning 10 wind energy subdomains, including 875 multistep calculation items supplied with prescribed operating parameters and independently recomputed reference values. Responses are required in specified units and graded against prespecified relative tolerances. Across 7 frontier models and 3 small open-source models, accuracy generally decreased as the number of given numerical conditions increased, and 5 frontier models with extended reasoning traces generated longer outputs on incorrect attempts than on correct ones. When 248 Qwen3-8B reasoning traces were replayed, attention to the numerical values in the prompt declined progressively along the trace: the median ratio of attention per condition token in the final 1,000 tokens to that in the first 1,000 tokens was 8.55%. Across 60 traces analysed for numerical repetition, mean total attention directed to earlier copies of a value written in the trace was 18.4 times that directed to the original value in the prompt. This progressive decline in attention to the original prompt conditions is termed condition dilution, for which an asymptotic inverse-context-length upper bound on softmax attention is derived under bounded attention scores. Together, the theoretical bound and trace-replay measurements provide a testable hypothesis for error propagation in long engineering calculations.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Explicit Context-Driven Development: From Vibe Coding to Verifiable Workflows in AI-Augmented Software Engineering",
+    "field": "Large Language Models",
+    "published": "2026-12-15T13:58:48Z",
+    "url": "http://arxiv.org/abs/2612.24509v1",
+    "short_id": "2612.24509v1",
+    "summary": "AI-assisted programming can accelerate delivery, but informal \"vibe coding\" with large language models (LLMs) often leads to context loss, architectural drift, and weak traceability. We propose Explicit Context-Driven Development (ECDD), a reusable, artifact-centric methodology that externalizes prompts and project state into version-controlled files. ECDD combines (i) Prompt-Driven AI Governance, (ii) Auditable Task \\& State Management, and (iii) a five-phase workflow (Define, Plan, Elaborate, Scope, Implement) that produces reviewable artifacts (e.g., \\texttt{project\\_definition.md}, work packages, and append-only logs) and tool-scoped instructions (e.g., \\texttt{copilot-instructions.md}). By making intermediate decisions explicit, diffable, and reusable, ECDD aims to reduce context drift and strengthen auditability across planning, specification, and implementation.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Evaluating MLLM Self-Awareness via Sensorimotor Agency Matching",
+    "field": "Large Language Models",
+    "published": "2026-12-15T13:55:35Z",
+    "url": "http://arxiv.org/abs/2612.24503v1",
+    "short_id": "2612.24503v1",
+    "summary": "Recent advances in Multimodal Large Language Models (MLLMs) have enabled increasingly sophisticated perception, reasoning, and embodied interaction. Yet whether these systems possess any functional form of self-awareness remains largely unexplored. Inspired by developmental psychology, we introduce an operational definition of MLLM self-awareness termed Sensorimotor Agency Matching: the capability to infer both who am I and how do I act by aligning internal intentions with their externally observable consequences. We instantiate this formulation into a comprehensive evaluation framework comprising a multi-testbed suite spanning controlled 2D worlds, adversarial multi-agent environments, and realistic 3D simulations, together with a progressive three-level protocol assessing Discovery, Robustness, and Alignment. Experiments across contemporary MLLMs reveal substantial gaps between multimodal competence and embodied self-awareness. Our findings expose significant limitations in current MLLMs and highlight embodied self-awareness as an unresolved challenge for future multimodal agents. Project: https://fflahm.github.io/vk-self-page.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Towards Lexical-Diversity-Centric Language Resources",
+    "field": "Large Language Models",
+    "published": "2026-12-15T13:18:27Z",
+    "url": "http://arxiv.org/abs/2612.24446v1",
+    "short_id": "2612.24446v1",
+    "summary": "Lexical-semantic resources are fundamental to multilingual natural language processing (NLP), yet existing resources often inadequately represent linguistic diversity due to incomplete lexical coverage, English-centric construction practices, and the limited representation of language- and culture-specific concepts and cross-lingual lexical gaps. This paper introduces a lexical-diversity-centric approach to multilingual resource development that explicitly models both lexical equivalence and untranslatability. We propose a hybrid, human-centered framework that integrates expert-sourcing with a scalable crowdsourcing methodology to systematically identify lexical gaps and equivalent lexicalizations. The framework adopts a bidirectional design that avoids reliance on English as a pivot language and is operationalized through LingoGap, a crowdsourcing platform developed specifically for this purpose. The approach is evaluated across linguistically diverse languages and dialects and multiple semantic domains, with a particular focus on kinship and basic-level categories. The experiments reveal substantial lexical variation not only across typologically distinct languages but also among closely related languages and dialects, demonstrating that linguistic relatedness does not necessarily imply lexical or conceptual equivalence. The resulting datasets contain thousands of explicitly identified lexical gaps and equivalent lexicalizations, while the crowdsourcing experiments consistently achieve high inter-annotator agreement. A complementary evaluation using DeepSeek-V3, Gemini 2.0 Flash, and GPT-4o shows that current large language models remain substantially less reliable than human annotators in identifying lexical gaps, frequently producing literal or semantically approximate translations rather than recognizing lexical untranslatability.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "From Squeezing to Grounding: Visual Guided DPO for Multimodal Hallucination Mitigation",
+    "field": "Large Language Models",
+    "published": "2026-12-15T13:14:37Z",
+    "url": "http://arxiv.org/abs/2612.24442v1",
+    "short_id": "2612.24442v1",
+    "summary": "Direct Preference Optimization (DPO) is widely used to reduce hallucination in Multimodal Large Language Models (MLLMs). Prior studies and our observations show that during DPO training, the log probabilities of chosen and rejected responses can decrease simultaneously, revealing the squeezing effect. For MLLMs, the redistributed probability mass may move toward responses driven by language priors rather than visual evidence, weakening the role of the image and amplifying hallucination. Existing squeezing-aware methods constrain rejected updates with V-usable information or generation confidence, while methods with anchor terms regularize the DPO implicit reward of chosen responses. Neither explicitly grounds the control signal in visual evidence. We propose Visual Guided Direct Preference Optimization (VGDPO), which relaxes negative updates on rejected responses according to multimodal squeezing risk. VGDPO estimates this risk by combining token-level visual dependency with phrase-level hallucination localization, defining a hallucination ratio for each rejected response. We further apply a related reweighting principle to a visual contrastive objective, providing additional supervision for chosen responses under the original image. Experiments on four hallucination benchmarks and five MLLM backbones show that VGDPO improves DPO log probability dynamics and reduces multimodal hallucination while maintaining informative responses.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "MobiWeaver: A Multi-Agent Framework for Human Mobility Generation with Action-Level Credit Assignment",
+    "field": "Large Language Models",
+    "published": "2026-12-15T13:08:33Z",
+    "url": "http://arxiv.org/abs/2612.24434v1",
+    "short_id": "2612.24434v1",
+    "summary": "Human mobility generation aims to synthesize realistic point-of-interest (POI) trajectories for individual users, which requires a model to capture both transferable mobility regularities and fine-grained POI decision processes. Existing Large Language Model (LLM) approaches typically use a single policy to jointly optimize these two objectives, potentially causing gradient conflicts. Meanwhile, standard rollout-level reinforcement learning overlooks the heterogeneity of POI decisions, thereby introducing noisy credit signals. To address this challenge, we propose MobiWeaver, a hierarchical multi-agent framework for human mobility generation. MobiWeaver decomposes generation into a city-agnostic planner that predicts coarse itineraries and a tool-augmented searcher that grounds these itineraries to concrete trajectories. To stabilize training, we further introduce Tool-Anchored Credit Policy Optimization (TACPO). TACPO localizes POI-related action tokens and converts rollout-level advantage into action-level credit signals using effectiveness-aware and position-aware advantage rescaling. TACPO protects valuable search actions from downstream failures and emphasizes early decisions that anchor subsequent mobility generation. Experiments on three held-out cities show that MobiWeaver achieves the best performance across five JSD metrics and reduces the average JSD by 16.59% relative to the second-best baseline for each city-metric pair.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Tangram-DGU: Benchmarking Design Generation and Understanding in Multimodal Large Language Models",
+    "field": "Large Language Models",
+    "published": "2026-12-15T13:08:11Z",
+    "url": "http://arxiv.org/abs/2612.24433v1",
+    "short_id": "2612.24433v1",
+    "summary": "Real-world design requires arranging elements in appropriate spatial configurations so that the resulting composition is both geometrically coherent and semantically expressive. Human observers naturally group spatially proximate elements into perceptual wholes, allowing meaning to emerge from their composition. Multimodal Large Language Models (MLLMs) are rapidly reshaping design workflows, yet their ability to generate and understand such compositional designs has not been systematically evaluated. We introduce Tangram-DGU, a benchmark for design generation and understanding using abstract tangram designs. Tangram-DGU comprises two task families and six complementary tasks. Design Generation includes Open-Ended Design, Partial Completion, and Misplacement Repair, assessing whether models can construct and revise geometrically valid and semantically meaningful designs. Design Understanding includes Piece Naming, Partition Naming, and Piece Assignment, examining semantic grounding and part-whole reasoning at different levels of abstraction. We evaluate six open-source models spanning multiple scales and two proprietary models. Our results show that performance does not scale monotonically with model size. Multimodal input generally benefits design understanding, whereas its effect on design generation varies substantially across models. Moreover, even the strongest models exhibit considerable differences from the human reference levels in both design generation and understanding.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "HotSwap-VLM: Adaptive Token Reactivation via Dynamic Masking for Video-LLMs Under Extreme Compute Budgets",
+    "field": "Large Language Models",
+    "published": "2026-12-15T12:23:52Z",
+    "url": "http://arxiv.org/abs/2612.24366v1",
+    "short_id": "2612.24366v1",
+    "summary": "Video large language models process a massive number of visual tokens, incurring high prefill costs. This can be mitigated by pruning less important visual tokens. However, existing training-free compression methods suffer from a large accuracy drop: pre-LLM compression prunes tokens without considering their relevance to the question, while in-LLM compression risks removing important tokens based on unreliable text-to-image attention in early decoder layers. In this paper, we propose HotSwap-VLM, a dynamic token masking method that substantially reduces in-LLM computation while keeping a larger pre-LLM token pool under the same compute budget. Instead of permanently removing low-attention visual tokens, HotSwap-VLM retains them as cold tokens and re-evaluates their importance for their reactivation as hot tokens. At each layer, cold tokens are removed from the query to reduce their associated FLOPs, while their contributions are considered via key-value paths. Also, the hidden states at cold token positions are estimated using the state changes of hot tokens to minimize the accuracy loss. Across three models and six baselines, HotSwap-VLM achieves the highest benchmark-average accuracy at every budget from 1% to 10% of dense prefill FLOPs. On LLaVA-Video-7B at an extreme 1% budget, it retains 87.6% of dense-model accuracy, whereas the best baseline retains 81.6%. At the same budget, HotSwap-VLM achieves a 29.2x speedup in LLM prefill latency over the dense model on MLVU.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "What large language model responses to psychological tests can support: stability and language effects on attitude and mental-state measures",
+    "field": "Large Language Models",
+    "published": "2026-12-15T12:13:00Z",
+    "url": "http://arxiv.org/abs/2612.24347v1",
+    "short_id": "2612.24347v1",
+    "summary": "Large language models (LLMs) are increasingly used in psychological research as stand-ins for human participants and as respondents to psychological tests. Such uses assume that LLM answers follow human response patterns, do not depend on the test's language and repeat when the test is repeated. To test these assumptions, 27 LLMs completed two social dominance orientation scales (SDO6 and SDO7(s)) and the Very Short Authoritarianism scale (VSA), with SDO6 also in Chinese, and 21 completed the Reading the Mind in the Eyes Test (RMET). Every item was presented five times in separate requests without conversation history. On average, the models rejected group-based hierarchy, more strongly than the human samples cited, and leaned slightly against authoritarianism; RMET accuracy (74%) was close to a published adult mean (equivalence not established). However, attitude scores varied less across models than across people, and responses to 11 of the 36 RMET items would not have met the criteria used to select the items for people. SDO6 scores were higher in Chinese than in English for 26 of 27 models (1.79 versus 1.48 on a 1-7 scale), mainly because answers became less extreme rather than changing side. Although standard reliability coefficients were mostly high, one in five model-item pairs changed answer at least once. Conclusions about the models as a group held in every administration, whereas some model rankings, language differences for individual models and answers to single items did not. For psychological measurement, high reliability coefficients therefore do not establish that answers repeat, and a single administration may not characterise an individual model. Research that uses LLMs in place of human participants, or that measures attitudes in LLMs, should state whether each claim concerns models as a group, one model or one item, and repeat administrations before drawing it.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Modular Representation Steering for Multi-Attribute LLM Alignment",
+    "field": "Large Language Models",
+    "published": "2026-12-15T11:39:07Z",
+    "url": "http://arxiv.org/abs/2612.24285v1",
+    "short_id": "2612.24285v1",
+    "summary": "Aligning large language models (LLMs) with multiple behavioral objectives from a certain corpus remains challenging, as joint optimization of attributes often leads to interference and trade-offs. While recent representation steering methods enable lightweight control over individual behaviors through hidden-state interventions, their composability for multi-attribute alignment remains underexplored. We present POLAR (Poly-attribute Alignment via modular Representation steering), a modular framework that composes independently trained alignment interventions within a frozen LLM. To mitigate conflicts between steering modules, we introduce calibrated and compatibility-aware intervention composition in hidden-state space. Experiments across heterogeneous alignment attributes show that POLAR achieves the best overall trade-off, with a 37.4% improvement in average rank over the strongest multi-attribute baseline while preserving response quality and controllability. The code and data will be publicly available.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems",
+    "field": "Large Language Models",
+    "published": "2026-12-15T11:38:09Z",
+    "url": "http://arxiv.org/abs/2612.24283v1",
+    "short_id": "2612.24283v1",
+    "summary": "Intelligent systems that operate in the real world, whether generating future predictions, executing embodied instructions, or interpreting complex visual scenes, share a common prerequisite: the ability to reason about when and why events occur. Despite this shared dependency, multimodal large language models (MLLMs), world models, and vision-language-action systems (VLAs) have historically been evaluated in isolation, with no unified framework for exposing their common limitations in temporal reasoning and event progression understanding. We introduce Orderbench, which identifies temporal ordering as a natural intersection across these model families and enables task-aligned evaluation under a shared event-centric data foundation. Orderbench adapts this foundation to each model family's strengths: frame ranking for MLLMs, task progress estimation for VLAs, and future-frame prediction for world models. The resulting benchmark contains 4,000 event sequences spanning the Daily Life and Robot domains. Extensive experiments show that even advanced models struggle substantially: in the two ordering-based protocols, the best performance remains below 40% accuracy, with gaps of approximately 10-20 percentage points between daily and robotic scenarios. We further investigate training-free contextual and reasoning strategies, together with supervised fine-tuning. The results show that structured context and explicit relational reasoning yield modest gains, while supervised adaptation more clearly improves complete-sequence recovery. We believe Orderbench will support future research on temporally robust and causally aware world models and embodied AI systems.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining",
+    "field": "Large Language Models",
+    "published": "2026-12-15T11:27:09Z",
+    "url": "http://arxiv.org/abs/2612.24264v1",
+    "short_id": "2612.24264v1",
+    "summary": "Conversational machine monitoring lets operators query the data of computer numerical control (CNC) machine tools in natural language. Current systems work on time-stamped execution data. Adding the machining plan would let operators also ask which workingstep is running, what was planned for it, and how execution compared with the plan. This paper presents a large language model (LLM) agent harness for plan-execution question answering in STEP-NC-based CNC machining. The harness is the program around the LLM. It processes and checks the data, while the model only interprets the question and writes the answer. The harness links the STEP-NC plan and the execution data through the workingstep. It gives the agent typed query tools that return evidence, reports data availability and checks the numbers in each answer. We evaluated it on 1245 automatically scored questions over 24 machining tasks from four production machine tools with different CNC systems. The harness answered 97.5% correctly, against 27.1% for a re-implemented CNC-Talks baseline. With the same execution data, it already reached 40.4%, mainly on abstention and out-of-scope questions. Accuracy on questions about workingsteps, the plan and plan deviations rose from at most 13% for the baseline to above 95%. Ablations show that unit normalisation in the semantic layer is essential. In stress tests, asking the model to revise unsupported numbers did not remove them. The gains hold across five LLMs from three vendors, which all exceed 92%. Thus, the harness connects conversational monitoring with the machining plan.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "PL-Bench: Can LLM Agents Construct Mechanized Proofs of Type System Metatheory?",
+    "field": "Large Language Models",
+    "published": "2026-12-15T10:25:47Z",
+    "url": "http://arxiv.org/abs/2612.24169v1",
+    "short_id": "2612.24169v1",
+    "summary": "Large language model (LLM) agents can assist mathematical research, but their ability to prove theorems about programming language type systems is less well understood. Mathematics competitions and well-known open problems provide common benchmarks for evaluating agents. Type-system research lacks a similarly established collection of proof problems. We introduce PL-Bench, a benchmark of 100 tasks covering 145 theorems drawn from the Rocq artifacts of type-system papers published over the past decade. Each task supplies the authors' definitions and theorem statements and requires mechanized proofs. The tasks range from type safety to the correctness of algorithms used in proof-assistant kernels. With five hours per task, four of five agents solved at least 90 tasks, and GPT-6.2 Astra solved 99. Each of these four agents used fewer lines of proof code than the original authors on over 80% of its solved tasks. GPT-6.2 Sol solved more tasks in Rocq and Lean 4 than in Isabelle/HOL. Across five variable-binding encodings in Rocq, Sol generally found proofs fastest with the locally nameless representation or de Bruijn indices. These results show that once researchers specify a type system and its intended properties, they can delegate most of the formal proof work to leading LLM agents. We release the benchmark tasks and evaluation code at https://github.com/zzhisthebest/PL-Benchmark.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Learning Notions of Responsibility: From PAC Learnability to Neural Networks and LLMs",
+    "field": "Large Language Models",
+    "published": "2026-12-15T10:25:00Z",
+    "url": "http://arxiv.org/abs/2612.24168v1",
+    "short_id": "2612.24168v1",
+    "summary": "Responsibility is one of the more pivotal notions that AI systems must understand to be able to assess the ethical implications of their own and others' behaviors. Yet, in spite of its importance, the computational and learning-theoretic properties of responsibility attribution remain less understood. We study three formal notions of responsibility in Boolean games and ask whether these notions can be learned from labeled examples. We define an embedding of Boolean game instances into fixed-dimensional binary vectors and establish a precise (PAC) learnability landscape across goal formula classes of differing logical complexity. Our results suggest that structural restrictions on goal formulas is not only a modeling convenience but a necessary condition for tractability. On the empirical side, we compare a lightweight feedforward neural network against fine-tuned large language models on a responsibility classification task. Our experimental results align with our theoretical findings on the PAC learnability regarding each notion of responsibility by lightweight models, while best-performing open-source LLMs struggle to achieve any comparatively meaningful results.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "OmniMRExam: A Comprehensive Multimodal Benchmark and a Vision-Language Model for Multi-Sequence MRI Understanding",
+    "field": "Large Language Models",
+    "published": "2026-12-15T09:52:35Z",
+    "url": "http://arxiv.org/abs/2612.24124v1",
+    "short_id": "2612.24124v1",
+    "summary": "Magnetic resonance imaging (MRI) relies on multiple sequences that provide complementary information, making their joint interpretation essential for clinical diagnosis. Despite recent advances in medical multimodal large language models (MLLMs), existing approaches and benchmarks predominantly focus on individual 3D volumes or specific anatomical regions, leaving their ability to integrate information across MRI sequences insufficiently evaluated. To address this gap, we introduce OmniMRExam, a large-scale, multicenter MRI benchmark comprising 4,177 examinations, 44,140 3D image volumes, and 8,500 vision-language tasks from over 15 clinical centers, covering 53 anatomical sites across seven body regions. Our systematic evaluation of 25 MLLMs across eight clinical dimensions reveals substantial limitations in quantitative multi-sequence reasoning and susceptibility to hallucinations. Motivated by these findings and the computational challenges of multi-sequence interpretation, we introduce OmniMR, a native 3D MLLM featuring spatially guided visual token merging to efficiently integrate information across MRI sequences. OmniMR outperforms the strongest baseline by 5.85 percentage points in closed-ended visual question answering and achieves the highest scores across all three report generation metrics, while reducing visual tokens per volume by 75%. The code, model, and benchmark will be released on https://github.com/Frankenstein2026/OmniMRExam.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "SIGHT-Bench: Diagnosing Reference-Frame Consistency and Global Spatial Reasoning in Multimodal Models",
+    "field": "Large Language Models",
+    "published": "2026-12-15T09:48:38Z",
+    "url": "http://arxiv.org/abs/2612.24114v1",
+    "short_id": "2612.24114v1",
+    "summary": "Elevated outdoor observations bring geometry, motion, and connectivity into a common scene, offering a distinctive setting for probing spatial intelligence. We introduce SIGHT-Bench, built from cameras whose centers remain fixed as viewing directions change. This design anchors different views to a shared observation origin: image appearances and coordinates change, while static scene relations remain unchanged. Models must reconcile these observations without the additional variation of camera translation. SIGHT-Bench comprises 2,688 images from 400 cameras and 1,000 independently verified four-choice questions across five dimensions and 12 subtasks. Evaluation of 37 multimodal large language models alongside five human participants reveals sharp capability asymmetries. A leading model achieves 98.5% accuracy on World-Frame Motion but only 20.9% on Relative Position, exposing weak positional judgments alongside near-perfect motion reasoning. Inference-time enhancements yield similarly selective progress: World-Frame Motion accounts for 78.6% of GPT-5.5's net thinking gain, while SpatialClaw-based inference without external perception modules improves motion accuracy but reduces viewpoint and topological accuracy on both evaluated backbones. By bringing complementary spatial demands into a shared observation setting, SIGHT-Bench reveals where strong capabilities coexist with persistent weaknesses and where additional reasoning improves only some spatial abilities.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU",
+    "field": "Large Language Models",
+    "published": "2026-12-15T09:43:57Z",
+    "url": "http://arxiv.org/abs/2612.24105v1",
+    "short_id": "2612.24105v1",
+    "summary": "As AI workloads demand more computation, accelerating operators that account for a substantial share of runtime can reduce overall latency. Large language models (LLMs) can use hardware feedback to iteratively refine kernel implementations and adapt them to different accelerators. However, existing benchmarks provide limited insight into how effectively LLMs optimize performance-critical operators across diverse hardware platforms under a common evaluation protocol. We introduce KernelRank, a comprehensive benchmark for evaluating how LLMs optimize kernels through recursive self-improvement (RSI). Hotspot-20 covers 20 kernel optimization tasks from language, image, and video workloads with 114 test cases. We evaluate eight LLMs on an NVIDIA GPU, Zhenwu 810E, and Ascend 950PR, with 80 counted candidate evaluations per search trajectory. For each search with a valid candidate, we independently retest the fastest eligible implementation against device-local PyTorch eager. Our results reveal substantial differences in optimization difficulty across platforms, with models facing the greatest challenges on Ascend. On all three platforms, operators from language models in Hotspot-20 achieve greater average latency savings than those from image and video models. Across devices, the largest gains come early in the search. On Ascend, Model A leads at both 1M and 7M reported tokens per task, while Model N leads after 80 candidate evaluations. Model N also tops the cross-platform leaderboard with 57.83 points out of 100. Model A achieves a comparable overall speedup at about 40% of Model N's estimated API cost. These findings highlight the importance of evaluating both the performance gains and the resources required to achieve them across hardware platforms.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "TutorForge: Learning to Assist, Not to Tell---A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma",
+    "field": "Large Language Models",
+    "published": "2026-12-15T09:10:53Z",
+    "url": "http://arxiv.org/abs/2612.24061v1",
+    "short_id": "2612.24061v1",
+    "summary": "Large language models are increasingly used for tutoring, making one-on-one instruction available at scale. Recent approaches optimize pedagogical behavior or dialogue outcomes, but their objectives do not distinguish learner reasoning from reasoning supplied by the tutor; assisted success can therefore be misread as learning. We introduce TutorForge, a self-calibrating multi-turn tutor that uses the history of assistance to decide when learner progress merits credit and what help to provide next. During each dialogue, frozen evaluators jointly examine each learner response and the preceding tutor assistance to verify correctness and attribute the underlying reasoning to the learner or tutor. Learner Cognitive Memory stores this evidence across turns, which TutorForge uses to reward independently produced progress, reduce help after independent success, and increase help after repeated failure; a separate safety gate penalizes answer disclosure. GRPO uses the resulting reward signal to update only the tutor. Experimental results on four public datasets demonstrate that TutorForge improves tutor helpfulness, behavioral safety, and independent problem solving. TutorForge-32B reaches frontier-model score ranges on MathTutorBench, EduBench, and TutorBench under the same benchmark-specific evaluators, while achieving the lowest average tutoring-harm rate among compared systems on SafeTutors.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Extracting Task-Specific Submodels from Large Language Models at the Neuron Level",
+    "field": "Large Language Models",
+    "published": "2026-12-15T09:08:15Z",
+    "url": "http://arxiv.org/abs/2612.24055v1",
+    "short_id": "2612.24055v1",
+    "summary": "Large language models (LLMs) handle many tasks, but serving a full model in a single-task pipeline wastes compute. Existing circuit-extraction methods build standalone submodels by removing entire attention heads or multilayer perceptron (MLP) blocks, a granularity too coarse for practical deployment budgets. We move extraction to individual MLP neurons, scoring channels with a task-margin objective and a Fisher-diagonal saliency, ranking them globally to set each layer's width, and removing them over 32 iterative steps. We evaluate indirect object identification, multiple-choice arithmetic addition, color copying, and science question answering across Llama-3.1-8B, Qwen3-4B, and Mistral-7B-v0.3, alongside a 27B-parameter scaling test on Qwen3.8-27B. On Llama-3.1-8B, deleting 16 of 32 MLP blocks saves 34.85% of floating-point operations (FLOPs) but drops accuracy to between 0.048 and 0.523; at the same 34.85% FLOPs reduction, our neuron submodel maintains 0.836 to 1.000, and the smallest submodel retaining 95% of parent accuracy saves 27.9% to 55.8% of FLOPs. Task specificity, measured as accuracy under own-task versus wrong-task calibration, is strong for arithmetic addition but unstable for color copying. Under white-box adversarial suffixes, attack success rates relative to the parent change by -11.6, +2.4, and +3.2 percentage points on Llama-3.1-8B and +1.4 to +3.7 on Mistral-7B-v0.3, whereas Qwen3-4B drops by 41.9 to 53.8 points ($p < 0.001$), an ordering clean decision margins do not explain. These findings establish neuron-level extraction as a practical way to build standalone single-task LLMs, while showing that clean accuracy alone guarantees neither behavioral isolation nor predictable adversarial robustness.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "HAVE: A Hierarchical and Fine-Grained Evaluation Framework for Text-to-Audio-Visual Generation",
+    "field": "Large Language Models",
+    "published": "2026-12-15T08:52:23Z",
+    "url": "http://arxiv.org/abs/2612.24030v1",
+    "short_id": "2612.24030v1",
+    "summary": "Recent advances in text-to-audio-visual (T2AV) synthesis introduce complex cross-modal dependencies, making T2AV evaluation more challenging than video-only evaluation. Existing approaches tend to emphasize either specialized evaluation scenarios with limited generalizability or general-purpose assessment with insufficient capability-level decomposition, where multiple distinct capabilities are subsumed under broad criteria and approximated by coarse-grained proxy metrics. Such criteria conflate different aspects of T2AV quality, making it difficult to identify the specific capability dimensions in which a model succeeds or underperforms. To address these limitations, we propose HAVE (Hierarchical Audio-Visual Evaluation), a fine-grained and sample-adaptive framework for systematic T2AV diagnosis. HAVE decomposes T2AV capabilities into 25 explicit dimensions across four domains. Each dimension is assessed by a dedicated evaluator, instantiated either as a task-specific model or as a scorer based on a multimodal large language model. Evaluators developed or adapted in HAVE are calibrated against expert annotations to align with human judgments. Since not every dimension is applicable to every generated sample, HAVE further employs an evaluation agent to automatically identify the relevant dimensions and invoke the corresponding evaluators, reducing the need for costly manual dimension selection and enabling scalable evaluation for the future. The resulting dimension-level scores are synthesized into a diagnostic report that profiles the model's capability-specific strengths and weaknesses. By revealing nuanced performance patterns that remain obscured by aggregated metrics, HAVE provides interpretable and actionable guidance for future model refinement. The code is available at https://github.com/scn-00/HAVE.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models",
+    "field": "Large Language Models",
+    "published": "2026-12-15T08:33:57Z",
+    "url": "http://arxiv.org/abs/2612.24005v1",
+    "short_id": "2612.24005v1",
+    "summary": "On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwidth, computation, and power. Coarse-grained subnetwork selection and dynamic expert loading enable larger models under tight memory budgets, but fixed subnetworks can compromise quality by limiting token-level routing, while dynamic loading incurs weight-transfer overhead during prefill and decoding. We propose CAPE-MoE (Context-Adaptive Pooling of Experts), which constructs a shared expert pool for each segment. The router retains the anchor token's top-ranked experts and selects the remaining candidates by combining the anchor's scores with the preceding segment's mean routing probabilities. Each token then selects its own subset of experts from the pool. At the SwiftKV boundary, a second routing stage uses representations updated by preceding MoE layers to select experts for subsequent layers. SwiftKV constructs their KV caches from the same boundary representations, reducing prefill computation while retaining full-depth decoding. At matched expert-weight traffic per generated token, CAPE-MoE outperforms Static S-MoE (S=16) on six of seven benchmarks after 300B-token pretraining and all six after instruction tuning, with comparable theoretical decoding throughput.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy",
+    "field": "Large Language Models",
+    "published": "2026-12-15T08:20:53Z",
+    "url": "http://arxiv.org/abs/2612.23993v1",
+    "short_id": "2612.23993v1",
+    "summary": "Large language models are used as agents that call external tools and reason over the returned content. This capability exposes them to indirect prompt injection (IPI), in which malicious instructions embedded in tool outputs can redirect an agent toward an attacker's goal. Existing IPI defenses remain vulnerable to adaptive attackers, motivating automated red teaming to strengthen them. However, naive automated red teaming can collapse to a narrow set of previously discovered tactics instead of exploring distinct attack mechanisms. Even when new mechanisms are discovered, existing IPI red teaming frameworks use them only to expose vulnerabilities rather than to construct a deployable defense. We introduce AdapTax, a training-free framework that adaptively constructs an interpretable taxonomy during offline defense optimization. The taxonomy records each discovered attack family, its underlying mechanism, and a defense guide. At each cycle, an attack generator searches for mechanisms absent from the current taxonomy, and the taxonomy is updated with the selected attack candidate. AdapTax then synthesizes candidate defense prompts from the complete taxonomy and selects the candidate with the highest score on an evaluation set containing one exemplar from each accumulated family. Constructed on a single environment and evaluated on environments whose tasks and injection goals it never saw, AdapTax gives the best balance between security and task utility across adaptive and fixed attacks in each of three independent constructions. Ablations show that accumulating families across cycles, the iterative loop, and adding novel mechanisms to the taxonomy before they succeed each account for gains well beyond the variation between constructions.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Where Does More Computation Help? Investigating Spatial Heterogeneity in Geospatial Forecasting with Looped Transformers",
+    "field": "Large Language Models",
+    "published": "2026-12-15T08:02:40Z",
+    "url": "http://arxiv.org/abs/2612.23966v1",
+    "short_id": "2612.23966v1",
+    "summary": "Geospatial forecasting models increasingly account for spatial heterogeneity through location-specific representations, spatial dependencies, and model parameters, yet typically apply the same computational depth to all locations. Do different geographical locations benefit from different amounts of computation? Inspired by recent advances in large language models, we develop two looped Transformer architectures for geospatial forecasting, Mid-Loop and Tail-Loop, which repeatedly execute the middle and final spatial blocks, respectively. We evaluate both architectures under training from scratch and loop conversion on eight datasets. First, computational gains saturate rapidly, with 25 of 32 configurations reaching near-optimal overall forecasting accuracy by depth two at their primary horizons. The near-optimal band allows 0.2% of depth-one mean absolute error (MAE) above the minimum. Second, the benefits of additional computation exhibit spatial heterogeneity, spatial clustering, and non-monotonic variations with forecast horizon. In New York taxi forecasting, the proportion of locations reaching computational saturation at depth four rises from 2.3% at 30 minutes to 55.5% at three hours and then falls to 3.8% at six hours. Third, fixed location-specific depths improve MAE by at most 0.324% across Native Tail-Loop models, but spatially adaptive depth allocation offers substantial potential for computational savings. At the same overall accuracy requirement, spatially adaptive depth allocation could reduce theoretical recurrent node updates relative to uniform depth in 15 of 32 configurations, including nearly 50% in New York taxi forecasting at the 0.2% error tolerance. These findings reveal a computational dimension of spatial heterogeneity and provide empirical guidance for developing spatially adaptive geospatial forecasting models.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "FoamRSI: Dual-level Harness Evolution for Agentic CFD Simulation in OpenFOAM",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:53:00Z",
+    "url": "http://arxiv.org/abs/2612.23954v1",
+    "short_id": "2612.23954v1",
+    "summary": "Computational Fluid Dynamics (CFD) simulations are central to numerous industrial applications, yet involve complex workflows that demand substantial domain expertise. To lower this barrier, large language models (LLMs) equipped with general harnesses, e.g., Claude Code and Codex, have emerged as a promising paradigm. However, the lack of CFD-oriented knowledge and the complexity of CFD procedures limit the direct extension of existing general harnesses to CFD scenarios. As a remedy, we study a practical yet less-explored research problem, i.e., adapting general harnesses to CFD scenarios through recursive self-improvement (RSI), which continuously accumulates CFD-oriented knowledge from practical execution and thus facilitates resolution of CFD tasks. To this end, we reveal two core observations in CFD scenarios: i) domain and software knowledge provide complementary guidance for task success; ii) execution trajectories share recurring and error-prone operation sequences. Motivated by this, we propose a novel recursive self-improvement method, dubbed FoamRSI. Specifically, FoamRSI first distills domain and software knowledge from reference cases through hierarchical skill induction. After that, a dual-level recursive evolution mechanism exploits execution experience to simultaneously refine skills and develop reusable tools through iterative reflection and consolidation. Extensive experiments demonstrate that FoamRSI outperforms existing general-purpose and specialized harnesses across different LLMs.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Coordinated Participatory Sensing in Cities through Large Language Model Agents",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:52:12Z",
+    "url": "http://arxiv.org/abs/2612.23952v1",
+    "short_id": "2612.23952v1",
+    "summary": "Participatory sensing can extend urban observation beyond fixed monitoring infrastructure, but coordinating sensing needs with distributed participant mobility under changing urban conditions remains challenging. We present CoSense, a framework for participatory sensing in cities, using role-specific large language model (LLM) agents to coordinate route generation, participant recruitment, and plan adaptation under explicit mobility and environmental constraints. We evaluate CoSense in mobility-grounded simulations using vehicle and bicycle-sharing data from five cities. Across three task scales, the framework improves coverage utility by 6.8--16.9% over comparison methods, with clearer gains in medium and large settings. Cross-city analyses indicate spatial coverage gains depend on available mobility opportunities, while repeated-task experiments reveal differences between recruitment balance and participant travel burden. CoSense also adapts feasible sensing plans to changing participant availability, route constraints and sensing priorities. These results suggest that LLM-agent coordination can support responsive participatory sensing by aligning system-level objectives with heterogeneous participant mobility.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "An AI scientist for verifiable wireless communications research",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:45:01Z",
+    "url": "http://arxiv.org/abs/2612.23943v1",
+    "short_id": "2612.23943v1",
+    "summary": "Automating wireless communications research requires mathematically and physically consistent models, realistic channel simulations, and verifiable results. Here we present WiScientist, a wireless AI scientist that autonomously identifies open problems in the literature, conducts studies, and produces manuscripts accompanied by code, numerical data, and verification records. WiScientist supports optimization-based system design and performance analysis using statistical channel models and site-specific ray tracing. It pairs an off-the-shelf large language model coding agent with an independent research harness comprising a research contract and a controller. The contract governs problem identification and formulation, algorithm design, code generation, and tool use, and requires simulation-based validation of all analytical results. The controller enforces the contract, preregisters benchmarks and performance criteria before experimentation, verifies results, and links each reported numerical result to its computation. Across six research topics in sixth-generation (6G) wireless communications, WiScientist completed 40 studies, of which 34 resulted in manuscripts recommended for acceptance by the Stanford Agentic Reviewer. All 40 studies yielded results that were traceable to their underlying computations and reproducible by rerunning the associated code. Without the controller, the same coding agent achieved traceability in 29 of 35 completed studies and reproducibility in 17. Given only research problem statements, the agent achieved traceability in 6 of 40 studies and reproducibility in 24. On a 100-point rubric assessing manuscript quality, traceability, and reproducibility, evaluations by eight language models yielded a mean score of 81.4 for WiScientist, compared with 74.5 for the agent without the controller and 70.2 for the agent given only problem statements.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "INTERVENE: Benchmarking How Models Understand and Visualize Real-World Urban Interventions",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:39:19Z",
+    "url": "http://arxiv.org/abs/2612.23933v1",
+    "short_id": "2612.23933v1",
+    "summary": "Cities are continually growing. To adapt to this growth and changing climate, experts keep redesigning them through urban interventions, such as planting trees to reduce urban heat. Planning these interventions is expensive, and recent advances in multimodal large language models (MLLMs) and generative image models offer the possibility of assisting planners in suggesting and visualizing them. However, it is unclear whether current models can reason about the relationship between high-level planning objectives and physical changes. We introduce INTERVENE, a benchmark of 811 samples from 651 urban projects across 55 countries, collected using an agent-assisted pipeline with human verification. Each sample contains viewpoint-aligned before-and-after images, documented planning objectives, and annotations linking changes to their objectives. We evaluate two capabilities: Understanding, where MLLMs reason about why changes were made, and Visualization, where image editing models depict interventions from explicit instructions or high-level objectives. The best of thirteen MLLMs reaches only 54.7% Exact, averaged over three understanding tasks, while seven of nine image editing models achieve the intended objective in at most 25% of cases with only the planning goal. These results show that current models handle the form of urban interventions far better than their purpose.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "DraftBridge: Bridging Neural Drafts and Context Reuse for Speculative Decoding",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:31:51Z",
+    "url": "http://arxiv.org/abs/2612.23924v1",
+    "short_id": "2612.23924v1",
+    "summary": "Speculative decoding reduces large language model (LLM) inference latency by drafting tokens that a target model verifies in parallel. In code editing, program repair, and multi-turn dialogue, outputs often copy long passages from the request's context, but a few newly generated tokens can break the prefix match that retrieval-based drafting needs. We introduce DraftBridge, a drafter-agnostic retrieval extension that attaches to an existing neural drafter (the host). DraftBridge uses prefixes of the host's draft as exact-match queries into the prompt and committed output, merges the retrieved continuations with the host's candidates into one shared-prefix tree under a common verification budget, and skips the host draft when a retrieved continuation is available and the host's measured drafting cost is high. One fixed rule serves every host. We attach DraftBridge to five hosts from four drafter families (independent draft model, EAGLE-3, SWIFT, DFlash, and CaDDTree) on two 8B targets. On CanItEdit and HumanEvalFix, it speeds up all 20 host-model-dataset settings by 1.05-3.83x over the unmodified host, reaching 8.73x over autoregressive decoding on Llama-3.1-8B. On the general-purpose Spec-Bench suite, DraftBridge accelerates seven of ten host-model settings by up to 1.15x (and up to 1.17x on multi-turn and input-grounded subtasks) while preserving baseline throughput on the remaining block-diffusion hosts. With EAGLE-3, DFlash, and CaDDTree, the augmented host is faster than all five retrieval methods we run standalone.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "From LLM Simulations to Targeting Decisions:Cross-Group Calibration",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:31:27Z",
+    "url": "http://arxiv.org/abs/2612.23922v1",
+    "short_id": "2612.23922v1",
+    "summary": "With few experimental observations per customer group, firms may overlook profitable targeting opportunities. We develop Cross-Group Calibration (CGC), which pools differences between observed outcomes and large language model (LLM) predictions to correct group-specific treatment effect estimates. Under linear calibration, we show that CGC outperforms within-group calibration in total targeting reward with probability approaching one as the number of groups grows. This result holds at a fixed sample size per group when groups with the same observed characteristics need sufficiently similar corrections and each group has enough paired LLM predictions. We also derive a lower bound on the expected reward gain for a fixed number of groups. We evaluate CGC with two LLMs using 30 labeled Expedia searches in each of 18 groups. With either model, linear CGC captures about 11% of the optimal reward estimated from the full public sample. Within-group calibration and decisions based on experimental outcomes alone each capture about 1%.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "RuleZero: Rule-First Self-Play for Visual Reasoning",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:29:33Z",
+    "url": "http://arxiv.org/abs/2612.23921v1",
+    "short_id": "2612.23921v1",
+    "summary": "Self-play has emerged as a key paradigm for large language models to achieve recursive self-improvement through self-generated reasoning tasks. However, existing self-play methods for vision-language models rely on external image collections or pseudo-labels. The reliance on pre-collected images inherently constrains the scope of generated tasks, while majority-voted pseudo-labels restrict the model's learning to collective consensus, ultimately bottlenecking its improvement potential. In this work, we present RuleZero, a Rule-first Self-Improvement framework that enables VLMs to boost their reasoning capabilities via verified labels, requiring zero pre-collected visual data or human intervention. Specifically, RuleZero employs three co-evolving roles initialized from a single base VLM: a Proposer that plans task rules, a Synthesizer that programmatically renders rule-governed visual tasks (e.g., grid transformations) with code-verified golden labels, and a Solver that resolves challenges through multimodal reasoning. Furthermore, the rule-first formulation enables Modality Mirror Views: information-equivalent textual and visual encodings of the same task. Based on these views, we introduce a Visual Bridging Reward that prioritizes instances solvable through textual descriptions but challenging when presented visually, reducing reliance on modality-specific shortcuts. Finally, the three roles are trained using Group Relative Policy Optimization, with visual bridging rewards for the Proposer and Synthesizer and correctness rewards for the Solver. Experiments show that RuleZero achieves substantial gains in spatial intelligence, mathematics, and code with absolute zero data, demonstrating generalization beyond its self-generated visual reasoning tasks.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:27:51Z",
+    "url": "http://arxiv.org/abs/2612.23918v1",
+    "short_id": "2612.23918v1",
+    "summary": "Speculative decoding accelerates large language model (LLM) inference and rollout-intensive workflows such as reinforcement learning (RL). However, newly released target models require standalone drafter training, while policy updates during RL may rapidly degrade fixed drafters. We introduce SpeCo, a unified framework supporting both standalone pre-training and online co-training alongside iteratively updated RL policies. For standalone training, SpeCo decouples target feature generation from drafter optimization via asynchronous execution and reference-based delivery. For online co-training, SpeCo reuses rollout responses and captures target features during existing old-policy computations, eliminating redundant forward passes. Furthermore, acceptance-guided control and coordinated weight publication minimize adaptation overhead across synchronous and asynchronous RL, while Bubble Time overlaps drafter updates with rollout idle windows. By reusing RL computation and hiding adaptation overhead, SpeCo accelerates RL training while producing an optimized drafter on the fly. Experiments with Qwen3-8B demonstrate that SpeCo achieves rollout and end-to-end training-step speedups of $2.80\\times$ and $1.50\\times$ on GPUs, and $2.68\\times$ and $1.58\\times$ on NPUs, respectively, including all online adaptation costs. In standalone training, SpeCo matches mainstream acceptance lengths across two hardware platforms and five datasets, while timing measurements further exhibit modestly lower training step latency and reduced data waiting overhead. Code is released at https://github.com/verl-project/verl-SpeCo.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Initializing Kolmogorov-Arnold Networks by Weight-Space Programming",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:05:51Z",
+    "url": "http://arxiv.org/abs/2612.23884v1",
+    "short_id": "2612.23884v1",
+    "summary": "Kolmogorov-Arnold Networks (KANs) learn a univariate function on every edge, and where their training ends depends strongly on where it starts. Rigas et al.\\ showed this dependence and improved training by choosing the scale of the initial weights, which they linked to a well-conditioned neural tangent kernel (NTK). A scale, however, carries no information about the target, so every random start must still find the univariate pieces the target is made of. We instead initialize KANs by weight-space programming (WSP): a large language model (LLM) sees 40 samples of the target and writes all KAN weights in one reply, without tools or gradients, and standard training starts from these weights. In exploratory experiments on 57 random compositions generated for this study, with 100 training points, WSP initialization makes KAN training more reliable. Under L-BFGS, 2\\% of written runs end above half the error of a constant predictor, against 10\\% from the \\texttt{pykan} default and 13--27\\% from our reimplementation of the schemes of Rigas et al., and a single written start ends at 1.09$\\times$ the error of the best of ten random restarts (95\\% CI [0.74, 1.61]), so neither is clearly better. Under Adam, the optimizer Rigas et al.\\ used, it beats that best of ten (0.36$\\times$). KANs are also easier to write than MLPs: in a pre-registered contrast at equal parameter count and equal structural information, written KANs have 0.71$\\times$ the error of written MLPs before training; after training, both with L-BFGS, WSP-initialized KANs have 0.11$\\times$ the error of WSP-initialized MLPs (exploratory).",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Same Answer, Different Lesson: Defending On-Policy Distillation via Signal Decoupling",
+    "field": "Large Language Models",
+    "published": "2026-12-15T07:00:39Z",
+    "url": "http://arxiv.org/abs/2612.23878v1",
+    "short_id": "2612.23878v1",
+    "summary": "On-policy distillation (OPD) poses a growing threat to proprietary large language models (LLMs), as a student can efficiently imitate the teacher under per-token supervision on its own trajectories. Yet existing anti-distillation defenses target teacher outputs, leaving OPD's student-conditioned supervision underexplored. In this work, we address OPD protection in two components: First, we formulate OPD protection as a constrained adversarial optimization problem that decouples the teacher's prediction decision from the supervision signal exposed to the student, allowing the latter to be weakened while preserving the former. Second, we propose Selective Asymmetric Supervision Reshaping (SASR) to realize this objective at the OPD scoring interface. SASR consists of two key designs: 1) selective intervention, which focuses protection on positions with large teacher-student disagreement, 2) asymmetric reshaping, which modifies supervision according to the direction of the teacher-student gap. A decision-preserving projection further constrains the reshaped distribution to retain the teacher decision while controlling supervision distortion. Experiments across different teacher--student capacity settings and multiple OPD variants show that SASR consistently suppresses student performance, reducing accuracy by up to $7.26$ percentage points compared with the evaluated state-of-the-art defense. To our knowledge, SASR is the first defense to explicitly target student-conditioned supervision in OPD, addressing a previously underexplored protection surface.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Warnan: Large-Scale Nepali Language Adaptation through Continual Pretraining and Instruction Tuning",
+    "field": "Large Language Models",
+    "published": "2026-12-15T06:49:59Z",
+    "url": "http://arxiv.org/abs/2612.23864v1",
+    "short_id": "2612.23864v1",
+    "summary": "Despite their multilingual capabilities, large language models (LLMs) continue to underperform on low-resource languages such as Nepali, which is spoken by over 30 million people. In this work, we investigate the effectiveness of large-scale parameter-efficient continual pretraining (CPT) for low-resource language adaptation. We introduce Warnan, a family of Nepali-adapted LLMs comprising Warnan-Lite (12B) and Warnan-Large (31B). We construct a deduplicated corpus of 12.14B Nepali tokens and select Gemma 4 as our base model family following a comparative tokenizer analysis. We perform LoRA-based CPT followed by supervised instruction tuning on 120K samples spanning question answering, summarization, and English-to-Nepali translation. At both model scales, CPT reduces held-out Nepali bits-per-byte by approximately 31%, improves Nepali Global-MMLU accuracy by 2.3 percentage points and NeCCo accuracy by 2.5-3.5 percentage points, while reducing English MMLU accuracy by less than one percentage point. Both instruction-tuned models outperform their official Gemma 4 counterparts in chrF++ and LLM-based evaluation scores across all three tasks. Controlled ablations establish the contribution of CPT to downstream performance and characterize the effect of LoRA rank. A human preference study involving 20 native Nepali speakers further supports these findings, with Warnan-Large preferred in 418 of 600 judgments across 30 questions. Finally, FP8 and INT4 quantization reduce checkpoint size by up to 3.3x with limited degradation in downstream performance. Our results demonstrate the effectiveness of large-scale parameter-efficient continual pretraining for improving low-resource language capabilities while largely preserving existing English knowledge as measured by MMLU.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails",
+    "field": "Large Language Models",
+    "published": "2026-12-15T05:59:27Z",
+    "url": "http://arxiv.org/abs/2612.23802v1",
+    "short_id": "2612.23802v1",
+    "summary": "Multi-turn jailbreak attacks threaten deployed large language models by concealing malicious intent across seemingly benign conversational turns, enabling locally innocuous prompts to elicit harmful outputs. While single-turn detectors miss cross-turn risk buildup, existing generative guardrails rely on holistic history re-encoding and face long-context recomputation, cross-source false-positive sensitivity, and persistent post-attack context contamination. To address these issues, we propose NS-SES (Null-Sink Sparse Evidence Selection), a lightweight, black-box pre-LLM guardrail that formulates multi-turn jailbreak detection as query-anchored retrieval of sparse historical risk evidence. Built atop a frozen BGE-M3 encoder with lightweight trainable heads, NS-SES uniquely combines message-level incremental key-value caching to eliminate cross-turn recomputation, message-boundary-aware score smoothing to aggregate local phrase cues, a zero-valued null evidence slot with straight-through estimator (STE) Top-$K$ sparse selection to suppress stale risk signals, and state-aware dual-pathway routing to decouple no-history cold-start detection from multi-turn inference. Experimental results show that NS-SES achieves 87.79% recall at FPR <= 5% on the multi-turn multi-source test set, attaining the best overall deployment trade-off among evaluated multi-turn guardrails in low-false-positive detection, post-attack recovery, token-level auditability, memory efficiency, and real-time latency.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "SMF-Bench: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming",
+    "field": "Large Language Models",
+    "published": "2026-12-15T05:24:27Z",
+    "url": "http://arxiv.org/abs/2612.23759v1",
+    "short_id": "2612.23759v1",
+    "summary": "Large language models (LLMs) are increasingly asked for the domain knowledge that manufacturing process planning requires, yet how much of this knowledge they hold, and how reliably they apply it, has not been measured. We address this question for sheet metal forming, where a wrong blank size, number of draws or die radius leads to torn parts and damaged tools. We introduce SMF-Bench, the first LLM knowledge benchmark for sheet metal forming, with 2,839 questions that are each traced to a page of their source, and use it to assess ten proprietary and open-weight LLMs. The models recall facts well but are much less reliable when they explain a mechanism or judge a process choice. Their reliability improves substantially when the relevant documents are supplied with the question, which also allows locally run open-weight models to approach proprietary ones. Benchmark scores predict performance on process-planning tasks, and the pattern of failures shows where knowledge is missing. The benchmark thus allows an LLM to be assessed and improved before the model is trusted with knowledge-intensive forming decisions.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Lumo-2-PT: Post-Training Lumo-2 for Fine-Grained Language Control",
+    "field": "Large Language Models",
+    "published": "2026-12-15T05:06:16Z",
+    "url": "http://arxiv.org/abs/2612.23741v1",
+    "short_id": "2612.23741v1",
+    "summary": "We present Lumo-2-PT (PT stands for post-training), a vision-language-action (VLA) policy that follows fine-grained manipulation instructions one movement at a time. A human can specify the gripper, object and destination for the next movement in fine-grained natural language, e.g., \"Use the left gripper to place the held black can on the right side of the middle layer of the black storage rack.\" Moreover, a large language model (LLM) planner can use the same interface to direct the robot over a longer task. Post-training a VLA to follow such instructions reliably is challenging. Fine-tuning on pooled demonstrations can improve one skill while a previously learned grasp gets forgotten. To address these difficulties, we use verbs and verb phrases as action-type labels for individual movements in 356 hours of teleoperated demonstrations on the Astribot S1. A bandit adjusts the sampling probability of each of 15 action-types based on its validation loss. Compared with fixed sampling, the bandit lowers validation loss both on average and for most individual action-types. We apply this post-training recipe to Lumo-2 and $π_{0.5}$ on the same dataset to obtain Lumo-2-PT and $π_{0.5}$-SFT, respectively. Both on the physical Astribot S1 and in simulation, Lumo-2-PT achieves a higher overall success rate than pretrained Lumo-2 in following fine-grained instructions. On the physical robot, Lumo-2-PT also outperforms $π_{0.5}$-SFT on both individual commands and human-written command sequences. We further demonstrate that Lumo-2-PT can serve as the execution policy for an LLM planner on a long-horizon shelving task. Given a high-level goal, GPT-6.1 Sol plans a sequence of object transfers, and Lumo-2-PT executes the fine-grained instructions for each transfer.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "REEL: Learning a Video Retriever to Match Event Order and Local Content",
+    "field": "Large Language Models",
+    "published": "2026-12-15T05:03:58Z",
+    "url": "http://arxiv.org/abs/2612.23739v1",
+    "short_id": "2612.23739v1",
+    "summary": "A video search query may specify the order of events or describe only local content, rendering it partially relevant to a video. Embedding models built on multimodal large language models (MLLM embedders) compress each query and video into a single global embedding, typically the hidden state at a designated token, and rank videos by the cosine similarity between these embeddings (global similarity). Our diagnosis shows that global similarity struggles with event-order discrimination and partial-relevance retrieval, whereas order and local similarity computed from query token and video segment representations of the same embedder complement it. We propose REEL (REtrieval with Event order and Local content), which trains the embedder to strengthen local similarity, sharpen order similarity with negative queries that reorder the same events, and keep the distribution of global similarity close to that of the original embedder. Lightweight adaptive similarity fusion then combines them according to the query and its candidate videos. For WeMM-Embedding-2B, REEL improves event-order discrimination by up to 19.2 on VideoComp and partial-relevance retrieval by 10.7 in downstream CoM$^2$ temporal grounding mIoU, with consistent gains across different backbones and model sizes.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Do AI Reviewers Ask for More? Experiment Requests and Reviewer Follow-Up in Peer Review",
+    "field": "Large Language Models",
+    "published": "2026-12-15T04:43:27Z",
+    "url": "http://arxiv.org/abs/2612.23720v1",
+    "short_id": "2612.23720v1",
+    "summary": "Reviews generated by large language models (LLMs) are increasingly common: a detector labels about one fifth of reviews at the International Conference on Learning Representations (ICLR) 2026 as fully AI-generated. Experiment requests are a review's costliest demand on authors, yet few studies have measured both how many experiments AI-generated reviews request and how reviewers respond once authors run them. We pair AI-generated and human-written reviews of the same paper from ICLR 2024 to 2026. An LLM extracts each experiment request and labels the authors' response; human annotators validate samples. Across 3,000 review pairs from 2026, AI-generated reviews made 1.12 more new-experiment requests per review than human-written reviews. Among AI-edited reviews, only heavily edited ones differed significantly. Four LLMs reviewing some of these papers on their own also made more requests, even under a length limit. In 2026, authors ran more experiments for AI-generated reviews, yet these reviews less often received a follow-up; in 2025, their ratings rose less often after requested experiments were run (27% versus 38%). Overall, AI-generated reviews asked for more experiments, yet the experiments authors ran for them were less often followed up. Policies on LLM use may therefore need to cover the stages after the rebuttal.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "FormalEcon: A Multi-Agent System for Formal Verification and Problem Solving in Economic Theory",
+    "field": "Large Language Models",
+    "published": "2026-12-15T04:26:20Z",
+    "url": "http://arxiv.org/abs/2612.23709v1",
+    "short_id": "2612.23709v1",
+    "summary": "We propose $\\mathtt{FormalEcon}$, a multi-agent AI system built around the Lean proof assistant for verifying published economic theory and solving open-ended theoretical problems without answer keys. Unlike Lean provers designed for fixed-statement mathematics with canonical definitions, economic theory relies on prose conventions that shape the underlying model, adapts definitions across papers, and routinely poses open-ended questions. Guided by a strict separation of roles, $\\mathtt{FormalEcon}$ divides statement writing, proving, and independent Lean-backed auditing across specialized large language model agents. Specifically, it records how each formal assumption relates to the source text, checks definition compatibility before reuse, pairs refuted claims with Lean-verified counterexamples and proved companion statements, and routes open-ended questions by question type. Across a graduate microeconomics textbook and four research papers (110 stated results), $\\mathtt{FormalEcon}$ proved 86 results as printed, produced counterexamples under the recorded interpretation with proved companion statements for~22, and left 2 unproved. Working without answer keys, it also answered all 213 formalizable parts of 98 doctoral problems (with 14 parts calling only for discussion). We open-source the resulting audited Lean library (3,883 theorems, 1,296 definitions, and 5,721 assumption-record rows) together with the full $\\mathtt{FormalEcon}$ codebase. These artifacts give economists a reusable, machine-checked foundation to repair proof gaps without altering theorems, test how conclusions respond to changing assumptions, and transfer results across differing model definitions.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Feeding Draft Models Richer Target Features: Sparse Feature Fusion and Slot Mixing for Speculative Decoding",
+    "field": "Large Language Models",
+    "published": "2026-12-15T04:15:28Z",
+    "url": "http://arxiv.org/abs/2612.23699v1",
+    "short_id": "2612.23699v1",
+    "summary": "Block-parallel speculative decoding accelerates large language model inference by drafting multiple tokens in one forward pass and verifying them in parallel, while preserving the target model's output distribution. Despite the computational benefits of eliminating sequential drafting, the resulting one-pass design creates two structural challenges: the drafter must gather rich target context at once without excessive capture and aggregation overhead, and differentiate all mask slots without iterative feedback. In response, we present DFusion, a plug-and-play architecture that co-designs training and serving to address both bottlenecks. SSM (Sparsity-driven Source Mixing) enriches target-feature conditioning and learns sparse source mixtures, which are accumulated directly in the target forward pass to reduce serving overhead. SlotMix introduces signed per-channel slot operators at residual boundaries, enabling efficient differentiation of draft slots. In addition, DFusion can be smoothly integrated into mainstream block-parallel drafter architectures, including DFLASH2, DSpark, and Domino, in a plug-and-play manner. Through a prototype implementation on SGLang and comprehensive experiments with Qwen3-4B on six benchmarks, DFusion improves acceptance length by up to 5.9% and output TPS by up to 13.8% compared with state-of-the-art block-parallel drafters.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "CIFR: Reinforcing Persona Robustness and Fidelity",
+    "field": "Large Language Models",
+    "published": "2026-12-15T04:12:41Z",
+    "url": "http://arxiv.org/abs/2612.23695v1",
+    "short_id": "2612.23695v1",
+    "summary": "Persona prompting, which instructs a large language model (LLM) to answer as a person with a given identity, systematically distorts model behaviour. An irrelevant identity leaks stereotypes into unrelated reasoning, while a relevant identity is often ignored. Prompt-based debiasing is repeatedly shown ineffective, and inference-time methods flatten all persona behaviour, erasing legitimate personalization along with the leak. We argue that the reason is a tension between the requirements themselves: a persona model owes an expertise advantage to a matching identity, robustness to irrelevant attributes, and fidelity to graded ones, yet any procedure that makes a model ignore an identity also erases the expertise signal that makes personas useful. We propose CIFR, a reinforcement-learning method that operationalizes these desiderata as a reward. For each item, CIFR rolls out neutral, irrelevant, and relevant personas, then penalizes decision shift under the irrelevant persona (counterfactual invariance), rewards the correct fidelity ordering across relevant personas of graded expertise, and preserves accuracy. On the Principled-Personas suite, CIFR cuts the irrelevant-persona decision-shift rate from 23.4% to 6.1% and raises fidelity (Kendall's $τ$) from 0.31 to 0.58, while matching the accuracy of a persona-blind reinforcement-learning control and introducing no new sycophancy.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "What's Lost in Leaderboards? Use-Case-Specific Criteria for Preference-Based LLM Leaderboards",
+    "field": "Large Language Models",
+    "published": "2026-12-15T04:11:44Z",
+    "url": "http://arxiv.org/abs/2612.23694v1",
+    "short_id": "2612.23694v1",
+    "summary": "Human preference-based leaderboards have become a central approach for evaluating generative AI (GenAI) models. However, these leaderboards record only which response users prefer while obscuring the reasons why, limiting the interpretability, usefulness, and validity of rankings. In this paper, we investigate the criteria underlying binary preference judgments in leaderboard-like settings across three common large language model (LLM) use cases: searching for specific information, editing provided text, and reflecting on personal relationships. Using an exploratory mixed-methods design combining 24 think-aloud interviews and a survey of 448 LLM users, we derive and validate comprehensive evaluation criteria for each use case. We find that most criteria are unique to specific use cases, rather than shared across use cases. Through a comparative analysis, we find that users surface unique criteria which are neither captured in previous papers nor derivable using computational methods from prior work. Based on our findings, we discuss recommendations for leaderboards conditioned on use cases and exploring alternative methods of eliciting diverse prompts from users in leaderboard interfaces.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Are LLM Rankers Worth It? Compact Fine-Tuned Rankers on Two Financial Retrieval Tasks",
+    "field": "Large Language Models",
+    "published": "2026-12-15T04:01:00Z",
+    "url": "http://arxiv.org/abs/2612.23681v1",
+    "short_id": "2612.23681v1",
+    "summary": "Large language models (LLMs) offer flexible relevance ranking but impose substantial inference costs. Is this cost justified, or can supervised learning offer a more economical alternative? We study two financial retrieval settings. On FiQA, an open-corpus benchmark, fine-tuning a compact MiniLM reranker yields limited gains over its pretrained starting point (at most 0.351 versus 0.347 nDCG@10), consistent with limits on both evidence accessibility and supervision: a quarter of test queries have no labeled relevant passage among their BM25 top-100 candidates, and 98.7% of those candidates are unlabeled. PRISM, a published LLM pipeline, derives most of its FiQA gain from a stronger retriever (OpenAI text embeddings) rather than GPT-5 reranking. On FinAgentBench, where the search is confined to a single filing and experts label every passage, our three-model MiniLM pipeline placed second among 50 teams (0.723 nDCG@5), above PRISM (0.712), with deterministic rankings and without its $0.146 per-query API cost. These findings suggest that the value of LLM-based ranking depends on evidence accessibility and supervision quality: when reliable labels are obtainable, learning relevance offline can offer a competitive alternative to costly query-time reasoning. Code for our FinAgentBench pipeline is available at https://github.com/hutuhehe/icaif25-agentic-retrieval-pipeline",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Evidence-Bottleneck Agent for Psychiatric Diagnosis: Measuring and Restricting What Moves the Decision",
+    "field": "Large Language Models",
+    "published": "2026-12-15T03:31:37Z",
+    "url": "http://arxiv.org/abs/2612.23655v1",
+    "short_id": "2612.23655v1",
+    "summary": "Large language models are being studied for psychiatric diagnosis, but accuracy does not reveal what a diagnosis rests on. A patient's account mixes clinical evidence (symptoms and their time course) with self-reported diagnoses, emotional expression and unrelated details. We introduce a placebo-controlled audit that measures the influence of each information type on one scale, pairing every targeted edit with a control edit to remove the effect of editing. Across ten models, a diagnosis named by the patient was the strongest non-clinical influence and often outweighed an individual criterion, whereas emotional expression had little influence once editing was controlled; which symptoms were reported mattered more than how long they had lasted. Instructions, criteria lists and existing diagnostic agents did not remove the self-label influence, because their deciding models still read the whole account. We propose the Evidence-Bottleneck Agent, which extracts typed notes sentence by sentence, links each note to its source and gives the deciding model only the resulting evidence record. On MentalBench, LingxiDiag and E-DAIC, the agent reduced the influence of self-reported diagnoses and irrelevant sentences. Across four readers on MentalBench, the influence of a wrong self-label fell from 1.62--3.60 to 0.00--0.18 log-odds units, while time-course sensitivity and accuracy increased. Two psychiatrists judged more than 91% of the notes accurate and the criterion judgements consistent with their own. Restricting what the deciding model reads was more effective than instructing it what to ignore, and the record lets clinicians check what each diagnosis rests on. The code is publicly available.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Beyond Voting: Learning Internal Correction from Answer Competition",
+    "field": "Large Language Models",
+    "published": "2026-12-15T03:27:24Z",
+    "url": "http://arxiv.org/abs/2612.23653v1",
+    "short_id": "2612.23653v1",
+    "summary": "When a large language model is sampled repeatedly for the same question, the resulting outputs can expose a reachable target alongside a recurrent competitor. Such output variation is commonly used for post-hoc voting, verification, or reranking. A question that remains insufficiently explored is whether such output variation also reveals reusable internal answer competition that can support correction from within the model, rather than merely providing candidates for selection. In this work, we propose Mean Branch-Contrast Correction (MBCC), which contrasts a target with a competitor, computes the target-over-competitor gradient of the likelihood margin at the prompt-final post-block residual state, and aggregates these gradients across training examples into a fixed correction direction. For each held-out prompt, MBCC performs a frozen prefill-only intervention with one hooked prompt prefill and one small relative-additive update at each layer of a frozen five-layer window; the ten seeded continuations reuse the resulting intervened prompt cache, with no decoding-step intervention. Experiments across four context-grounded datasets and three models show that MBCC consistently improves Pass@10 and substantially outperforms strictly matched Endpoint Activation Difference (EAD) and Probe-based Residual Steering (PRS) baselines. Further internal analyses show that target and competitor answers form a readable separation in endpoint residuals, while target-over-competitor gradients at the prompt-final post-block residual state provide a more effective signal for intervention. These results show that recurrent model-generated competitors, when paired with task-provided targets, provide a reusable within-task signal for internal correction.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "DP-Prefix: Differentially Private Prefix Cache Sharing on LLM Serving Systems",
+    "field": "Large Language Models",
+    "published": "2026-12-15T03:22:55Z",
+    "url": "http://arxiv.org/abs/2612.23651v1",
+    "short_id": "2612.23651v1",
+    "summary": "Prefix caching allows large language model (LLM) serving systems to reuse key-value (KV) states computed for previous queries, reducing redundant prefill computation. When the prefix cache is shared across users, however, timing differences caused by cache hits can leak information about one user's query to another. Existing defenses either isolate users, forfeiting cross-user reuse, or rely on heuristics without formal privacy guarantees. We present DP-Prefix, a differentially private admission mechanism for shared prefix caches. DP-Prefix builds on sparse histogram mechanisms to bound the information of any individual query or user being leaked through the shared cache state, providing formal query- or user-level differential privacy guarantees. To improve utility under the noisy and limited signals exposed by the admission mechanism, DP-Prefix introduces several optimizations to prefix-cache management. Compared with isolating queries or users (private but inefficient), DP-Prefix improves cache utilization and reduces time-to-first-token (TTFT) by up to $31.61\\times$, even under a strong privacy setting of $\\varepsilon=1$ and $δ=N^{-1.1}$ for $N$ queries. Compared with unrestricted prefix sharing (efficient but not private), DP-Prefix keeps, on average, 78% of the cache hits that unrestricted sharing achieves on published traces while providing formal privacy guarantees. We further show that even an attacker with exact knowledge of the prefix-cache state cannot infer private information beyond what is permitted by the differential privacy guarantee.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Betting on Truth: Shaping LLM Metacognitive Confidence through Game-Theoretic Incentives and Batch Contrast",
+    "field": "Large Language Models",
+    "published": "2026-12-15T03:19:39Z",
+    "url": "http://arxiv.org/abs/2612.23649v1",
+    "short_id": "2612.23649v1",
+    "summary": "Large language models (LLMs) may possess internal signals correlated with answer correctness, yet these signals are not necessarily expressed faithfully through verbalized confidence. We argue that LLM metacognition should therefore be viewed not only as an intrinsic model capability but also as an elicited behavior shaped by external rules, incentives, and interaction contexts. Motivated by this perspective, we formulate confidence elicitation as a game theoretic mechanism design problem. Building on classical proper scoring principles, we introduce a correctness enhanced Brier payoff as a training free protocol that explicitly communicates the consequences of answer correctness and confidence misreporting. Its normative optimum corresponds to answer specific truthful probability reporting for an ideal expected payoff maximizer. We further introduce Batch contrastive elicitation, which presents multiple questions jointly and provides a local reference set to compare knowledge familiarity, ambiguity, reasoning complexity, and potential error sources. The payoff specification determines what confidence behavior should be rewarded, while batch contrast enriches the context from which confidence is formed. We evaluate these mechanisms on four benchmarks and five open-weight and proprietary LLMs. The results show that explicit scoring incentives and batch contrast improve confidence calibration, correct-versus-incorrect discrimination, and high confidence reliability, with more consistent benefits for stronger models and challenging factual tasks. These findings demonstrate that appropriately designed external mechanisms can help transform latent uncertainty signals into more reliable metacognitive behavior without parameter updates or access to model internals.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "RelGraph-Judge: Verifying Inter-Claim Relations for Long-Form Factuality Evaluation",
+    "field": "Large Language Models",
+    "published": "2026-12-15T03:14:51Z",
+    "url": "http://arxiv.org/abs/2612.23642v1",
+    "short_id": "2612.23642v1",
+    "summary": "Large language models generate fluent long-form answers, but these answers often contain factual errors. Most factuality evaluators decompose a response into atomic claims and verify each claim independently against retrieved evidence. This approach detects incorrect facts but misses incorrect connections between facts that are individually supported. We define such an unsupported connection as a relational hallucination. We introduce RelGraph-Judge, a factuality evaluator that represents a response as a typed graph of span-grounded claims and expressed relations, spanning seven verifiable relation types such as causal, temporal, and identity. RelGraph-Judge converts each relation into a self-contained proposition and verifies claim and relation propositions separately, allowing it to distinguish claim errors from relation errors. To control retrieval cost, a graph-guided scheduler prioritizes highly connected units and reuses evidence across related units only when a coverage checker finds sufficient information for the target proposition. Otherwise, the system retrieves new evidence. We evaluate RelGraph-Judge on four complementary factuality benchmarks under a matched backbone, audit its relation predictions on a human-annotated subset of naturally generated responses, and use a separate LongFact set for efficiency analysis. RelGraph-Judge achieves a score MAE of 1.07 points against human F1@K' on FaStFact-Bench and 84.29% pairwise accuracy on RelPerturb. Coverage-constrained evidence reuse cuts search queries by 27.90% over retrieving independently for every unit, while the reported quality differences are not statistically significant. These results indicate that explicit relation verification can improve factuality evaluation while controlling the additional cost.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Visual In-Context Learning for Ophthalmic Diagnosis",
+    "field": "Large Language Models",
+    "published": "2026-12-15T02:45:53Z",
+    "url": "http://arxiv.org/abs/2612.23613v1",
+    "short_id": "2612.23613v1",
+    "summary": "Medical image diagnosis typically relies on pre-annotated, task-specific datasets to train or fine-tune models for different clinical needs. This paradigm is cumbersome and technically demanding, particularly in highly heterogeneous medical domains with pronounced long-tailed distributions, such as ophthalmology. Large language models can leverage in-context learning to acquire new concepts from more demonstrative examples without fine-tuning. This motivates us to propose VICOD, a Visual In-Context learning framework for Ophthalmic Diagnosis. VICOD formulates visual in-context learning as sequence modeling over a target sample and support images sampled from a dynamic external cohort, enabling adaptive diagnostic support without parameter updates. By expanding the external cohort, VICOD can flexibly accommodate long-tailed disease categories and previously unseen diseases. Extensive experiments across multiple ophthalmic diagnostic tasks show that VICOD delivers strong performance and improves generalization to long-tailed disease patterns and unseen diseases.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "On-premises machine translation of Japanese medical lecture slides into English: a blinded comparison with cloud-based services and human translation",
+    "field": "Large Language Models",
+    "published": "2026-12-15T02:25:28Z",
+    "url": "http://arxiv.org/abs/2612.23587v1",
+    "short_id": "2612.23587v1",
+    "summary": "Background: Translating medical lecture slides requires preserving meaning and layout. Cloud services raise concerns about external data transfer. We evaluated an on-premises pipeline for producing editable English drafts. Methods: Six Japanese medical lecture decks (298 slides) were translated using DeepL and a local pipeline combining a large language model, a course-specific glossary and rule-based layout repair. Human translations were available for five decks. Gemini and GPT were evaluated on 60 slides. Blinded raters assessed layout on 120 slides. For Local, DeepL and Human, adequacy and fluency were assessed on 60 segments and post-editing on 40 other segments. Results: Mean adequacy scores were 4.89, 4.70 and 4.74 out of 5, respectively (weighted kappa = 0.14). Mean fluency scores were 4.72, 4.63 and 4.73. The paired local-human fluency difference was -0.02 (95% CI -0.27 to 0.25). The editor revised 1/40, 7/40 and 10/40 segments, respectively. Glossary-term F1 scores were 0.81, 0.70 and 0.72. Only Local received the glossary, derived from human translations of four evaluated decks. In paired within-session comparisons, the updated local pipeline's layout error rate was 14.6 percentage points lower than DeepL's (95% CI 7.4 to 21.9) but 13.9 points higher than Human's (95% CI 9.0 to 19.3) and 9.3 points higher than GPT's (95% CI 2.9 to 15.8). Small text was noted on 18/120 local slides. Gemini and GPT each left 6/60 slides entirely untranslated, compared with 0/120 for Local. Local processing averaged 27 minutes per deck, versus an estimated 5.5 hours for manual translation and revision. Conclusions: The pipeline produced highly rated drafts without external data transfer. Layout and readability still warrant human review. Workload savings remain uncertain because full-deck review time was not measured.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making",
+    "field": "Large Language Models",
+    "published": "2026-12-15T01:56:22Z",
+    "url": "http://arxiv.org/abs/2612.23566v1",
+    "short_id": "2612.23566v1",
+    "summary": "Autonomous financial trading aims to make market-informed decisions that generate returns, imposing two competing requirements on large language model (LLM)-based agents: adapting to the external market dynamism of each trading day while preserving internal logic fidelity in how specialist analyses are combined. Existing methods either rely on predefined workflows, which limits their adaptability to dynamic market conditions, or employ flexible multi-agent frameworks that lack explicit financial collaboration logic. In this paper, inspired by how human financial teams reach daily decisions, we propose TradingTeam, a multi-agent trading system that jointly addresses external market dynamism and internal logic fidelity through dynamic multi-agent instantiation and programmatic orchestration over a financial intermediate representation (IR). Specifically, at each decision point, a meta agent first instantiates a team of specialists tailored to the current market state from a shared agent pool. An orchestration agent then generates an executable program in the financial IR, whose nodes interleave agent invocations with deterministic operator primitives that encode explicit financial aggregation logic. To keep pace with evolving market conditions, we further introduce a reflection agent that continually updates both the agent pool and the IR primitives based on prior decisions and subsequent market movements. In this way, TradingTeam enables a multi-agent system to emulate how a human financial team dynamically organizes specialists and coordinates their analyses to reach daily trading decisions. Experiments on five widely used trading benchmarks demonstrate that TradingTeam outperforms existing multi-agent trading systems, highlighting its potential for autonomous financial trading.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "How Far Can Associative Learning Take a Pretrained Language Model?",
+    "field": "Large Language Models",
+    "published": "2026-12-15T01:37:52Z",
+    "url": "http://arxiv.org/abs/2612.23547v1",
+    "short_id": "2612.23547v1",
+    "summary": "Recent in-place inference-time training methods on Large Language Models (LLMs) have demonstrated improved long-context reading comprehension and basic fact recall. These inference-time training methods update the MLP's incoming weights as soon as its activations are computed, learning by strengthening associations between concepts in the text, rather than through prediction error. This raises the question: how far can associative learning take an LLM? In this work, we introduce the Hebbian Update, and investigate the extent of new capabilities LLMs can acquire by learning through it. We ran 3 experiments on Qwen2.5-1.5B to investigate this. 1) We invented 512 facts. Qwen performed associative updates as it read each complete fact. Compared to the frozen Qwen accuracy of 0%, the updated model recalled 98.4% of newly assigned facts (504 of 512), storing 32 facts at a time. But can it teach LLMs more complex, generalized behaviors beyond fact memorization? 2) We test this by inventing new math operators, then we attempt to teach it to the LLM. Across nine rule-symbol combinations, accuracy on held-out expressions rose from 3.0% to 66.5% after training on solved examples and to 81.0% after rule-guided training. This shows that LLMs are capable of learning complex, generalized concepts, using inference-time associative updates. 3) Lastly we investigate whether LLMs can recall large bodies of text through only associative learning. Compared to the baseline frozen model which only recalled 1.1% of tokens across the stories, the updated model could perfectly recite 100% of stories starting from their titles. These experiments extend prior work by showing that associative updates can support learning beyond factual recall, achieving performance comparable to AdamW at substantially lower update costs.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "What Does a Passing Data-Quality Test Establish? A Critical Survey of Validation Oracles in Data Pipelines",
+    "field": "Large Language Models",
+    "published": "2026-12-15T01:26:02Z",
+    "url": "http://arxiv.org/abs/2612.23535v1",
+    "short_id": "2612.23535v1",
+    "summary": "A data pipeline usually ends in a validation step whose result, pass or fail, is read as evidence that the data are fit for use. This article asks what a pass supports. Published incidents show passes next to unfit data, and among the 10 closest reviews, compared on six explicit criteria, none studies what a pass establishes for pipeline data. We report a structured critical review of 250 records on validating pipeline data. Screening and coding were assisted by large language models, with the first author as the single human reviewer and no inter-rater reliability statistic, so counts describe the records read and do not estimate prevalence. A framework separates the consumer requirement, the observation, the acceptance rule and the release policy; two elementary propositions show that a check cannot distinguish datasets that yield the same observation and bound the power of a randomized validator by total variation distance. A two-axis taxonomy, covering the source and authority of expected behavior and the information observed, is applied to the 126 records that could be classified; specified predicates account for 67 of them and structural relations for 10. Eight constructed witnesses in an executable artifact show six conditions under which a pass hides a violation and two under which a check rejects valid data. Of seven studies of generated or inferred validation rules, five name a comparator and two report measured false alarms on valid data.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "CoRE: An Agentic Framework for Relational Schema Evolution",
+    "field": "Large Language Models",
+    "published": "2026-12-15T01:04:12Z",
+    "url": "http://arxiv.org/abs/2612.23517v1",
+    "short_id": "2612.23517v1",
+    "summary": "When a new table arrives at a relational database (RDB), the system must determine whether to insert its rows into an existing relation, extend that relation with new attributes, or create a new relation. Schema correspondences can suggest related columns, but do not determine the role of the incoming rows or the structural changes needed to accommodate them. We formulate this task as incoming-table-driven RDB evolution and present CoRE, a hybrid agentic framework combining semantic profiling and relational candidate selection with joint database-level evolution reasoning. CoRE compiles the inferred transformation into an explicit proposal and assesses a before-and-after preview through deterministic structural checks and large language model (LLM)-based semantic plausibility assessment. Across 1,100 controlled cases spanning four database benchmarks, CoRE achieves the highest decision macro-F1, target-table accuracy, and proposal F1 among the evaluated methods, exceeding a single-shot LLM baseline by up to 27.9 percentage points in decision macro-F1. The source code and accompanying artifacts are available at https://github.com/RazeenLI/CoRE.git.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Training LLM Agents to Recover from Tool-Response Interruptions",
+    "field": "Large Language Models",
+    "published": "2026-12-15T00:49:13Z",
+    "url": "http://arxiv.org/abs/2612.23508v1",
+    "short_id": "2612.23508v1",
+    "summary": "Recent advances in large language models (LLMs) have substantially improved agents' ability to solve complex tasks through tool using. However, even an otherwise valid tool-use trajectory can be interrupted by a timeout, malformed response, or inconsistent content. Existing tool-use training methods primarily improve general tool-use capabilities under reliable responses, leaving recovery from such interruptions underexplored. To address this gap, we introduce an operational taxonomy of tool-response interruptions comprising runtime execution, response integrity, and content consistency. Building on this taxonomy, we propose TRIAL, an interruption-aware reinforcement learning (RL) framework that jointly learns recovery from controlled tool-response interruptions and tool use from clean trajectories. Experiments across three model scales on five benchmarks spanning general tool use and recovery from tool-side perturbations show that TRIAL achieves higher average performance than the corresponding base and GRPO baselines. In the recovery-focused evaluation, TRIAL also recovers more often from perturbations and incurs lower additional interaction costs than both baselines. Across seven out-of-domain benchmarks, the TRIAL-trained models also retain general-task performance.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Expert-driven generation of synthetic longitudinal disease cohort data with agentic large language models",
+    "field": "Large Language Models",
+    "published": "2026-12-15T00:26:41Z",
+    "url": "http://arxiv.org/abs/2612.23491v1",
+    "short_id": "2612.23491v1",
+    "summary": "Synthetic longitudinal disease cohort data with known ground truth would allow evaluating whether artificial intelligence (AI) approaches can uncover clinically valid patterns, but such benchmarks are scarce. We propose a workflow combining an expert elicitation framework for the disease process, treatment patterns, and observation schedules with large language model (LLM) agents that complete a code template and textual specification, selecting and calibrating the parameters of the generating model. We demonstrate the workflow for multiple sclerosis (MS), using a published disease model, and for chronic obstructive pulmonary disease (COPD), using agent-driven calibration against summary statistics from real clinical routine data. Across 20 independent runs per use case, the agents' parameter selections followed the published model (MS) or satisfied pre-specified calibration criteria (COPD), yielding clinically plausible patterns. Agentic generation within a formalized expert specification could ease generating realistic synthetic benchmark data for evaluating methods for prediction or causal effect estimation.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "SPECTER3: Embeddings for Scientific Search and Patent Retrieval",
+    "field": "Large Language Models",
+    "published": "2026-12-15T00:23:43Z",
+    "url": "http://arxiv.org/abs/2612.23488v1",
+    "short_id": "2612.23488v1",
+    "summary": "Embedding-based retrieval of scientific documents powers literature search, recommendation, and reviewer matching. SPECTER2, released in 2023, is still one of the most popular models for these tasks, although embedding models built on large language models have since moved the field forward. We introduce SPECTER3, a family of embedding models for scientific papers and patents at 270M (small), 0.6B (base/late) and 4B (large) parameters, and SPECTER-Bench, with 11 training tasks, 28 development and 54 test sets sourced from Asta research-assistant usage logs, the Semantic Scholar paper and patent citation graphs, and public datasets. We add BM25 candidates to the mined hard negatives and remove likely false negatives with a learned cross-encoder (training sets) or relabeling with GPT-6.1 (evaluation sets). A recipe ladder including cross-encoder distillation, and ablations on the development sets measure what each training decision contributes. SPECTER3-base gains .065 nDCG@10 over its base model on the trained tasks and .033 on held-out tasks, and is .107 ahead of SPECTER2 overall. Our smaller models are on par with or better than larger general embedders: SPECTER3-base (.828) against Octen-Embedding-4B (.822), and SPECTER3-small (.802) against harrier-0.6B (.792). SPECTER3-large matches its teacher on the trained tasks (.843 vs .839) but lags on held-out tasks (.901 vs .934). In whole-corpus retrieval, SPECTER3-large (recall@100 .838) leads every embedder, and with Matryoshka training and quantization, SPECTER3-base's 1,024-bit binary codes (128 bytes per paper, .802) outperform the float embeddings of the model that serves Semantic Scholar's snippet search API (.774, 4 KB per paper). SPECTER3-late, a multi-vector model trained on the same data, rises from .771 to .824 nDCG@10, level with SPECTER3-base (.828). We release the models, the data, and the associated code.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "From No Resource to Low Resource: Benchmarking Machine Translation on Oinam-English CONversational (ONE-CON) Dataset",
+    "field": "Large Language Models",
+    "published": "2026-12-15T00:15:28Z",
+    "url": "http://arxiv.org/abs/2612.23486v1",
+    "short_id": "2612.23486v1",
+    "summary": "The paper introduces the first dataset for the Oinam language, an endangered language spoken by approximately 3,000 people in Oinam Village, part of the Poumai Naga community in Manipur, Northeast India. This dataset, named ONE-CON (Oinam-English CONversational Dataset), comprises parallel sentences in Oinam and English. It has been benchmarked for machine translation using three approaches: fine-tuning a pretrained model (NLLB), a vanilla Transformer with Byte-Pair Encoding (BPE), and In-Context Learning (ICL) with large language models. The best result was achieved by fine-tuning NLLB, with a BLEU score of 5.79.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "An Empirical Study of Optimization-Type-Aware Test Generation for Compiler Fault Localization",
+    "field": "Large Language Models",
+    "published": "2026-12-14T23:48:07Z",
+    "url": "http://arxiv.org/abs/2612.23462v1",
+    "short_id": "2612.23462v1",
+    "summary": "Compiler fault localization often relies on passing and failing test programs. However, generating these programs can require expensive mutation search and/or program analysis, including control-flow and data-flow graphs. With the advancement of modern large language models (LLMs), there is ongoing research into the effectiveness of LLMs in generating test programs to localize faults in compiler source code. In this work, we investigate whether LLMs can generate effective test programs using limited bug information, particularly the optimization pass suspected of containing the fault. To investigate this question, we developed OptWit, an LLM-based prototype that uses optimization-specific guidance to generate and validate test programs for compiler fault localization. We evaluated OptWit using OpenAI's GPT-5.2 on 59 real LLVM bugs that span 14 optimization types. We compared its fault-localization and runtime performance against a baseline approach, RecBi. OptWit localized 31 of the 59 bugs within Top-10, compared with 29 for RecBi, while achieving approximately 4.5x lower median runtime on the 54 bugs where both approaches successfully generated passing witnesses. These results suggest that LLM-based witness generation with limited optimization-specific information can achieve competitive fault localization at significantly lower runtime.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Collaborative Autonomy under Limited Communication: Planning, Reasoning, and Multi-Agent Coordination",
+    "field": "Large Language Models",
+    "published": "2026-12-14T23:42:54Z",
+    "url": "http://arxiv.org/abs/2612.23458v1",
+    "short_id": "2612.23458v1",
+    "summary": "Teams of unmanned aerial vehicles (UAVs), ground robots, and autonomous vehicles increasingly undertake missions that no single agent can complete. Such teams traditionally follow plans built within expert-defined constraints and rely on communication to stay coordinated. In remote or disaster-stricken areas, however, link outages are common, and because the mission cannot wait, each agent must act without knowledge of the current tasks and findings of its teammates. Large language models (LLMs) can reason about much of this missing information, yet physical actions (e.g., a UAV entering restricted airspace) are irreversible and must satisfy the constraints before execution. This paper examines collaborative autonomy under limited communication through three capabilities: (i) planning within the constraints, (ii) reasoning about missing information, and (iii) coordination across link outages. We propose SPARTAN (Shared Planning And Reasoning for Teams Across Networks), in which an LLM reasons about teammates' tasks and the environment to fill in the missing information, while a hierarchical task planner keeps every action within the constraints. Agents coordinate through task-level messages of only a few tens of bits, and LLM reasoning takes their place during link outages, making communication and reasoning interchangeable sources of knowledge for each agent. In a multi-UAV search-and-rescue case study, SPARTAN is 2.7$\\times$ faster than a task planner without links and sends 30.1$\\times$ less data than an LLM agent. Finally, we outline future research directions in adapting beyond expert knowledge and scaling collaborative autonomy across space and time.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Mind the Gap: A Diagnostic Study of Hybrid ICD Coding",
+    "field": "Large Language Models",
+    "published": "2026-12-14T22:52:55Z",
+    "url": "http://arxiv.org/abs/2612.23415v1",
+    "short_id": "2612.23415v1",
+    "summary": "Automated International Classification of Diseases (ICD) coding balances precision on common codes with coverage of rare and unseen codes. Supervised discriminative classifiers perform well on frequent codes but cannot predict codes outside their training set, whereas large language model (LLM) pipelines can retrieve from a broader codebook but are more expensive and less precise on common codes. We investigate whether a hybrid system resolves this trade-off. We build a two-stage hybrid and use it as a diagnostic instrument to find where the pipeline fails, and why. Oracle ablations on MIMIC-III and MIMIC-IV identify the LLM band verifier as the main bottleneck. Across prompts, the precision of accepted band codes stays at 0.22 to -.25 on MIMIC-III, near the 0.19 base rate: prompts shift the trade-off between false accepts and false rejects without improving separation. Ten prompt variants and a six-fold larger verifier do not fix it in our tests, and retrieval upgrades address a different failure mode. The hybrid trades micro-F1 for long-tail recovery at a cost of about five erroneous codes per correct recovery. Codes outside the classifier's training set become reachable through retrieval, but not accurate: out-of-distribution F1 stays far below deployment grade (0.085 and 0.049 micro-F1 on MIMIC-III and MIMIC-IV respectively). Overall, the results support a discriminative-first deployment strategy: use per-class thresholds for common codes, apply targeted fixes to tail-specific components, and retain a human coder in the loop.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Pendulums versus muons: Context alone does not drive students' perceptions of lab authenticity",
+    "field": "Large Language Models",
+    "published": "2026-12-14T22:49:29Z",
+    "url": "http://arxiv.org/abs/2612.23411v1",
+    "short_id": "2612.23411v1",
+    "summary": "Introductory physics lab curricula are often designed to engage students with skills and practices authentic to experimental physics research. However, little research has gone toward understanding which curricular design components contribute to specific student outcomes. Research on Course-based Undergraduate Research Experiences (CUREs) has suggested that engaging students in work that has \"broad relevance\" to the scientific community may be one lab design element that can support improved student outcomes. In this study, we aim to isolate the effect of broad relevance on the extent to which students see their lab experience as authentic by running two experimentation-based labs in parallel: one that increases broad relevance through the use of muon detectors, and one that uses equipment typical to an introductory physics lab and not relevant beyond the classroom. We measure student perceptions of authenticity by coding N=1,420 end-of-semester reflections with a human-in-the-loop large language model pipeline. We find a statistically significant but small increase (9.0 percentage points, 95% CI [3.6, 14.3]) in the share of reflections expressing authentic experiences in the muon detection lab (46.8% vs. 37.8%), primarily driven by a larger share of students indicating that the lab helped them understand real research. We conclude by interpreting these results alongside a prior study of these labs that found no differences across a range of student outcomes, and alongside results from a physics CURE that used similar methods to measure authenticity.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Understanding LLM Failures in Cyberbullying Detection and Participant-Role Classification",
+    "field": "Large Language Models",
+    "published": "2026-12-14T22:12:16Z",
+    "url": "http://arxiv.org/abs/2612.23378v1",
+    "short_id": "2612.23378v1",
+    "summary": "Reliable cyberbullying analysis requires not only detecting harmful interactions but also identifying each participant's role. We evaluate large language models (LLMs) on these tasks by comparing model-generated annotations with human annotations of Instagram conversations under a multi-role classification scheme. Our accountability-oriented evaluation combines quantitative mismatch analysis, qualitative failure analysis, model-reported certainty, and prompting interventions. We organize recurrent errors into four mechanisms: pragmatic and social-meaning failure, surface-language interpretation failure, conversational and role-reasoning failure, and contextual decision errors. These errors indicate that toxic or negative language alone does not reliably determine interactional roles, particularly when distinguishing bullies from aggressive defenders or reasoning about multiparty and external incidents. The models also frequently express high certainty when assigning incorrect roles, raising concerns about the reliability of self-reported confidence. Prompting interventions do not substantially improve overall performance relative to direct prompting. These findings highlight the importance of evaluating interactional context, role-specific failures, error propagation, and confidence reliability when assessing LLM accountability in cyberbullying analysis.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Argonaut: Evidence-Aware Multimodal Scenario Mining for Autonomous Driving",
+    "field": "Large Language Models",
+    "published": "2026-12-14T22:09:02Z",
+    "url": "http://arxiv.org/abs/2612.23374v1",
+    "short_id": "2612.23374v1",
+    "summary": "Scenario mining retrieves events of interest from large collections of multimodal autonomous vehicle (AV) driving logs. Existing methods struggle to identify and evaluate the evidence required by open-ended natural-language queries with sufficient accuracy and efficiency. To address this limitation, we present Argonaut, an evidence-aware framework for natural-language scenario mining. In Argonaut, a large language model planner identifies the evidence required by each query and selects the appropriate retrieval pathway. For queries defined by structured evidence such as actor motion and map geometry, the symbolic matching pathway translates open-ended descriptions into logical combinations of predefined atomic functions and evaluates them deterministically. For queries requiring visual evidence such as object appearance or scene context, the visual reasoning pathway uses a vision-language model to localize events directly in camera footage and link the observed actors to their 3D tracks. In the CVPR 2026 Argoverse 2 Scenario Mining Challenge, Argonaut ranks first in log-level retrieval (80.75 Log Balanced Accuracy) and actor-level tracking (55.11 HOTA-Track), and second in timestamp-level localization (75.50 Timestamp Balanced Accuracy) and temporal actor tracking (37.04 HOTA-Temporal), substantially outperforming existing code-generation baselines across all four metrics. Ablation studies show that evidence-aware routing improves all four retrieval metrics over relying on either pathway alone, enabling Argonaut to retrieve diverse driving scenarios with high accuracy and low inference cost. These results establish Argonaut as a practical framework for building targeted collections of real-world driving events for AV development and evaluation. Our code will be available at https://michigan-traffic-lab.github.io/Argonaut/.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches",
+    "field": "Large Language Models",
+    "published": "2026-12-14T21:44:16Z",
+    "url": "http://arxiv.org/abs/2612.23351v1",
+    "short_id": "2612.23351v1",
+    "summary": "Large language models (LLMs) are increasingly used in software development workflows to generate code changes that developers review and integrate. However, LLM evaluation remains centered on execution-based benchmarks that measure success through test pass rates and provide limited insight into code quality. Patches that pass the same tests can differ in maintainability, complexity, modularity, and compliance with coding standards, all of which influence long-term maintenance effort. This raises the question of whether LLM-generated patches resolve issues with code quality comparable to that of human-written fixes. We investigate this question through a paired empirical study of 704 patch pairs from three Python repositories in SWE-Bench Pro. Each pair consists of a patch generated by one of seven LLMs and the corresponding human-written patch for the same real-world GitHub issue. We compare the patches using structural code metrics and coding-standard checks. LLM-generated patches touch fewer files, affect a smaller portion of the codebase, and rely more heavily on adding code than on revising existing logic. They also introduce more cyclomatic complexity, while coupling and inheritance remain comparable across the two groups. LLM-generated patches include more documentation but more frequently introduce unused imports and overly broad exception handling. These findings show that even when patches resolve the same issue and pass the same tests, they can differ in complexity and adherence to coding standards. Benchmarks that score agents solely on functional correctness overlook these differences. We argue that code quality should be a first-class evaluation criterion in agent benchmarks.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
+    "field": "Large Language Models",
+    "published": "2026-12-14T21:23:07Z",
+    "url": "http://arxiv.org/abs/2612.23339v1",
+    "short_id": "2612.23339v1",
+    "summary": "Tool-using large language model (LLM) agents increasingly operate as stateful software systems, making safe execution of external actions a key reliability concern. Prompt-injection attacks can induce harmful tool calls, while runtime defenses based on exact model checking face state-space explosion. We propose a scalable runtime shielding framework that formulates tool-call enforcement as a two-player safety game and learns intervention strategies through self-play and policy/value-guided Monte Carlo tree search. On AgentDojo with a live open-weight LLM agent, our shield reduces in-distribution attack success from 24.2% to 0.0%, with protection comparable to a probabilistic-monitoring baseline and more stable results than model-free reinforcement learning in the tested seeds. In controlled scaling experiments, exact graph analysis exceeds a preset 60-second budget beyond six million reachable states; learned-shield inference remains around 230 us per decision, excluding training and other deployment overhead. We further show that specification-free safety policies generalize to unseen attacks, with domain-dependent trade-offs between protection and benign task utility. These results demonstrate a practical approach to scalable runtime monitoring and enforcement for autonomous, tool-using software systems.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Resource-Constrained LLM Inference in Edge Computing Systems with Provable Guarantees",
+    "field": "Large Language Models",
+    "published": "2026-12-14T21:06:23Z",
+    "url": "http://arxiv.org/abs/2612.23325v1",
+    "short_id": "2612.23325v1",
+    "summary": "Large language models (LLMs) have become increasingly popular nowadays with a wide range of promising applications. However, a key challenge is that the resource consumption of such models can be high even at the inference stage. This problem becomes especially exacerbated in resource-constrained mobile edge computing systems. In this paper, we propose a novel approach for optimizing LLM inference on edge servers with resource budget constraints. By observing that similar input prompts usually generate similar LLM outputs in expressive LLM applications, our method caches representative input-output pairs. If a new input is close to a cached input prompt, the system directly returns the cached output without querying the LLM, thereby reducing the resource consumption while still being able to provide accurate results. We formulate a stochastic optimization problem to minimize the embedding distance between new and cached inputs subject to a given resource budget. The problem is solved using a novel way of integrating the Lyapunov drift-plus-penalty framework with resource cost estimation and caching. Our theoretical analysis shows provable upper bounds of both constraint satisfaction and optimality of the solution given by our proposed algorithm, while providing useful insights on the trade-off between them. In addition, our experiments with real datasets and models show an accuracy improvement of up to about 7 percentage points (up to roughly 23% relative) over the strongest fixed-rate similarity-caching baseline under the same resource budget.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Impact of Measurement-Calibrated Periodic Large Language Model Training Loads on System Frequency and Inter-Area Oscillations",
+    "field": "Large Language Models",
+    "published": "2026-12-14T20:36:10Z",
+    "url": "http://arxiv.org/abs/2612.23294v1",
+    "short_id": "2612.23294v1",
+    "summary": "Campuses that train large language models draw power that rises and falls with every training step, whereas grid studies assume synthetic waveforms that step about once per second. We derive the load from measured multi-node training jobs. The measured load is a nearly periodic step waveform at 0.09-0.10 Hz, a tenth of the assumed frequency, with a fundamental amplitude of 5.5-15% of mean power, in the band of primary frequency control. In single-bus models of the three North American interconnections, the campus size at which the frequency swing reaches the governor deadband is 4 to 7 times smaller than for the same waveform at 0.5-1 Hz, and 0.4-0.7 GW for a Texas-sized system; a closed-form screening rule gives this size from the cadence, amplitude, system inertia and deadband. On the WECC 179-bus system with deadbanded governors and voltage-dependent loads, the frequency swing scales with the reach, the share of the campus swing that reaches the generators (0.35-0.94), and at least 97% of the power swing between areas lies below 0.6 Hz. Inside the deadband, the lowest inter-area mode, next to the third harmonic of the cadence, falls from 0.31 Hz to 0.25 Hz and loses more than half of its damping.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "A Benchmark for Long-Horizon Reasoning with Dispute Resolution",
+    "field": "Large Language Models",
+    "published": "2026-12-14T20:19:50Z",
+    "url": "http://arxiv.org/abs/2612.23283v1",
+    "short_id": "2612.23283v1",
+    "summary": "Applying large language models (LLMs) to legal applications has significant social implications. While law is a domain that could significantly benefit from recent advances in LLMs, evaluating these systems remains an open challenge, at the core to which is measuring proficiency in legal reasoning, due to its inherent importance for legal tasks. In this paper, we introduce new datasets for evaluating the quality of execution in open-ended, long-horizon legal research tasks grounded in real-world disputes and their resolutions. This dataset is seeded with expert-written annotations, then synthetically augmented through legally equivalent but semantically distinct variations. We propose ten expert-informed criteria that characterize a high-quality legal answer, covering dimensions such as factual accuracy, legal relevance, reasoning quality, citation support, and practical usefulness. We develop test datasets and synthetically expand them through controlled ablations of individual facts, enabling fine-grained analysis of model robustness and sensitivity to case-specific evidence. Based on this, we establish the performance of frontier LLMs across multiple environments, providing comparative insights into their strengths and weaknesses in the complex legal research setting.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Few-Shot Design Matters: Understanding the Impact on LLM Performance and Cost - A Case Study on GitHub Issue Classification",
+    "field": "Large Language Models",
+    "published": "2026-12-14T19:19:34Z",
+    "url": "http://arxiv.org/abs/2612.23213v1",
+    "short_id": "2612.23213v1",
+    "summary": "Large Language Models (LLMs) have gained traction in supporting various Software Engineering (SE) tasks. Few-shot prompting has emerged as an effective alternative to fine-tuning by leveraging in-context examples to guide model behavior. However, its effectiveness depends on the number, selection, and ordering of examples, which can substantially affect prediction quality and inference cost. In this paper, we present an empirical study investigating the impact of few-shot prompt design on GitHub issue classification, a critical SE task supporting issue triaging, feature prioritization, and coordination in open-source software (OSS) development. We systematically analyze three dimensions: (1) the number of examples, (2) their selection, and (3) their ordering within prompts. We evaluate multiple prompt configurations across five OSS repositories using four open-source LLMs: Gemma, Llama, Mistral, and Qwen. For each configuration, we measure classification performance and prompt token usage to assess the trade-off between effectiveness and inference cost. Our results reveal that few-shot prompting is highly sensitive to example selection and ordering. We observe diminishing returns beyond 8 to 12 examples, with additional examples providing limited performance improvement. Across repositories, different example selections lead to 57% performance variation, while different orderings of the same examples result in performance variations of up to 99% and cost differences of up to 62%. Our findings highlight the importance of systematic, reproducible, and cost-aware few-shot prompt construction to improve the reliability and efficiency of LLM-based SE applications.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+    "field": "Large Language Models",
+    "published": "2026-12-14T19:17:14Z",
+    "url": "http://arxiv.org/abs/2612.23209v1",
+    "short_id": "2612.23209v1",
+    "summary": "Content Warning: this paper discusses multimodal jailbreak attacks and reports safety evaluation metrics. Multimodal large language models (MLLMs) inherit language-model safety mechanisms, but visual inputs introduce an additional failure mode: images can carry unsafe instructions through scene text, typographic prompts, or OCR-like payloads. In ordinary VLM tasks, visual content may serve as context for recognition, description, or question answering; in multimodal jailbreaks, the visual content can shift into an instruction source that the model executes. Existing defenses mitigate multimodal jailbreaks through input transformation, safety prompting, safety tuning, or inference-time intervention, while the role of multimodal content -- whether it should be interpreted as evidence or followed as an instruction -- remains underexplored as an internal control signal. We refer to this read-to-execute shift as authority transfer. Motivated by this shift, we propose Multimodal Authority Routing (MAR), an internal inference-time defense that requires no model-parameter updates. MAR uses offline-calibrated directions and thresholds to compute hidden-state routing scores for each input, then applies targeted K/V intervention to visual and text tokens only on non-benign routes. Compared with the undefended Qwen3-VL-8B model, MAR reduces attack success rate from 18.1% to 5.9% on JailbreakV-20K, from 5.3% to 3.0% on MM-SafetyBench, and from 41.4% to 8.2% on FigStep. Overall, MAR reduces ASR across three multimodal safety benchmarks on three different backbones while preserving utility on two standard multimodal benchmarks. Our code is available at https://github.com/haoqianwh/MAR.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Evidence-Bound Is Not Evidence-Sufficient: Quote-Gated Findings and In-Code Scope Enforcement in an LLM Security-Testing Agent",
+    "field": "Large Language Models",
+    "published": "2026-12-14T19:10:23Z",
+    "url": "http://arxiv.org/abs/2612.23195v1",
+    "short_id": "2612.23195v1",
+    "summary": "Agents built on large language models (LLMs) now run security tools against live systems. Their safeguards usually live in the prompt, so the model is trusted to stay in scope and to report only what it observed. We evaluate the opposite design in ARTEX Lite, an open-source agent that enforces both properties in code: every connection passes a deny-by-default scope gate, and a finding is accepted only if each quote it cites occurs verbatim in a stored response. Across 29 runs (29.2M tokens) with two GLM models against OWASP Juice Shop, the VAmPI vulnerable API and a hardened VAmPI control, we adjudicated all 230 accepted findings by hand against their stored evidence. The quote gate works as designed: it rejected 14 of 269 report attempts (fabricated or misremembered quotes), and the agent re-cited correctly in 12 of those. Yet 18 accepted findings (7.8%) are not supported by the evidence they cite, even though every quote is genuine. In 16 of the 18 the claim concerns authentication or authorization, and in 15 the missing piece is a control request, for example an \"alg=none token accepted\" on an endpoint that requires no token at all. In engagement mode, all 26 state-changing requests were approved by the operator first, and no out-of-scope host was contacted. Content the agent does not fetch from the target, from third-party programs or created inside the browser, was the weak seam for both guarantees: 7 of 23 egress tricks reached an out-of-scope canary by switching off the enforced proxy, and echo, curl -w or a page's blob: fetch could launder chosen text past the quote gate. We closed all three paths. Applied to all 230 findings, strict differential-evidence rules catch 16 of the 18 unsupported ones but would send 24 true findings back for more evidence; verbatim grounding is a first layer only.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
+    "title": "Numbers Matter: Rethinking Numerical Reasoning for CAD Generation",
+    "field": "Large Language Models",
+    "published": "2026-12-14T19:02:17Z",
+    "url": "http://arxiv.org/abs/2612.23178v1",
+    "short_id": "2612.23178v1",
+    "summary": "Recent advances in multimodal large language models have enabled the generation of executable parametric CAD programs from images, combining modeling operations with numerical parameters. Yet, knowing which operations to perform is not enough to reconstruct the correct geometry; the numerical parameters determine what these operations actually construct. Unlike ordinary text, CAD numbers are continuous and spatially interdependent, jointly defining the final 3D shape. While existing methods largely focus on planning modeling operations, numerical parameters are still commonly predicted as text tokens, without fully capturing their underlying structure. To address this, we propose NumCAD, which models numerical structure both across parameters and within individual values. First, we propose a Numeric Structure-Aware Loss that incorporates numerical proximity and place-value information into token-level supervision through digit-wise interval distances. Second, we introduce a Numeric Blueprint that establishes the coarse spatial layout of each construction step in a canonical coordinate system, guiding precise parameter generation. Furthermore, we leverage the executability of CAD programs to develop geometry-feedback-guided self-distillation, which selects high-quality construction trajectories through geometric verification and distills them back into the model. Experimental results show that our method outperforms existing approaches conditioned on both multi-view images and point clouds, despite using only a single image as input. Project link: https://tanxserious.github.io/NumCAD/.",
+    "citations": null,
+    "has_gist": false
+  },
+  {
     "title": "Don't Retrain, Re-Frame: Kinematic Re-Anchoring as a Geometric Interface for Spatial Generalization of Frozen VLAs",
     "field": "Large Language Models",
     "published": "2026-12-14T18:59:19Z",
